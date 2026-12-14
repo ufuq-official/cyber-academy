@@ -20,4 +20,4 @@ p2:[['Hello World — ص 7','#include <iostream>\nusing namespace std;\nint main
 p3:[['Example 1 — ص 12','#include <iostream>\nusing namespace std;\nint main() {\n    cout << "Hello, IT students!" << endl;\n    cout << "Welcome to Lab 2" << endl;\n    return 0;\n}','Hello, IT students!\nWelcome to Lab 2'],['مساحة المستطيل — مثال إضافي مبني على ص 3 و8','#include <iostream>\nusing namespace std;\nint main() {\n    double length, width;\n    cin >> length >> width;\n    cout << "Area = " << length * width << endl;\n    return 0;\n}','Input: 4 5\nOutput: Area = 20']]};
 
 // Lecture 3: source PDF is named 17.pdf in lectures/ when uploaded.
-library.push(["m3","math","النهايات — المحاضرة الثالثة (Limits)","محاضرة CYBER 3.pdf","17.pdf",18]);
+library.push(["m3","math","النهايات — المحاضرة الثالثة (Limits)","محاضرة CYBER 3.pdf","17.pdf",18,"review-only"]);
