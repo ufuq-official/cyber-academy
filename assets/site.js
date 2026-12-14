@@ -6,7 +6,7 @@
  */
 (function(){
 'use strict';
-const VERSION='0.7';
+const VERSION='0.8';
 const d=document, root=d.documentElement, icon=window.caIcon;
 const page=d.body.dataset.page||'';
 const subjectsList=typeof subjects!=='undefined'?subjects:[];

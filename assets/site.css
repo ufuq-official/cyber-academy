@@ -6,6 +6,8 @@
 @font-face{font-family:"Plex Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plex-arabic-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:"Plex Arabic";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/plex-arabic-arabic-500.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:"Plex Arabic";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/plex-arabic-arabic-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic Only";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plex-arabic-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Plex Arabic Only";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/plex-arabic-arabic-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:"Plex Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plex-arabic-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Plex Arabic";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/plex-arabic-latin-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Plex Arabic";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/plex-arabic-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -188,7 +190,7 @@ label{font-weight:500}
 .card+.card{margin-top:14px}
 .card-title{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .card-title h2,.card-title h3{margin:0}
-.stack{display:grid;gap:14px}
+.stack{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 .grid-2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .section{margin-top:32px}
@@ -214,7 +216,8 @@ progress{width:100%;height:8px;accent-color:var(--accent)}
 .callout-warn{background:var(--warn-soft)}
 .callout-warn .icon{color:var(--warn)}
 
-pre,code,kbd{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
+/* الحروف العربية داخل الكود تأخذ خط Plex لأن خطوط الكود لا تشكّل العربية جيداً. */
+pre,code,kbd{font-family:"Plex Arabic Only",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
 pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:var(--radius-sm);font-size:.9rem;line-height:1.7;margin:0 0 12px;unicode-bidi:isolate}
 code{font-size:.92em;background:var(--bg-soft);padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:isolate}
 pre code{background:none;padding:0}
@@ -307,7 +310,8 @@ bdi{unicode-bidi:isolate}
 .lecture-head h1{margin:0;font-size:clamp(1.45rem,1.1rem + 1.6vw,2.1rem)}
 .lecture-head .source{font-size:.88rem;color:var(--muted);direction:ltr;text-align:end;unicode-bidi:isolate;overflow-wrap:anywhere}
 .lecture-actions{display:flex;flex-wrap:wrap;gap:8px}
-.lecture-layout{display:grid;gap:16px}
+.lecture-layout{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.lecture-layout>.stack,.lecture-layout>aside{min-width:0}
 @media (min-width:1200px){.lecture-layout{grid-template-columns:minmax(0,1fr) 300px;align-items:start}.lecture-aside{position:sticky;top:24px}}
 .points li{margin:.4em 0}
 .points li::marker{color:var(--accent)}
@@ -409,6 +413,61 @@ a.session:hover{border-color:var(--s,var(--accent))}
 .spinner{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:spin 1s linear infinite;display:inline-block;vertical-align:middle}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* شرح المحاضرة (notes/*.md) */
+.notes{line-height:1.95;font-size:1.02rem}
+.notes>:first-child{margin-top:0}
+.notes h2{font-size:1.25rem;margin:1.9em 0 .6em;padding-top:1.1em;border-top:1px solid var(--line);scroll-margin-top:84px}
+.notes>h2:first-child{border-top:0;padding-top:0;margin-top:.4em}
+.notes h2::before{content:"";display:inline-block;width:6px;height:1em;border-radius:3px;background:var(--accent);margin-inline-end:10px;vertical-align:-.12em}
+.notes h3{font-size:1.06rem;margin:1.4em 0 .4em;color:var(--accent)}
+.notes h4{font-size:1rem;margin:1.1em 0 .3em}
+.notes p{margin:.55em 0}
+.notes strong{font-weight:700}
+.note-list{margin:.5em 0;padding-inline-start:1.4em}
+.note-list li{margin:.35em 0}
+.note-list li::marker{color:var(--accent);font-weight:700}
+.note-list .note-list{margin:.2em 0}
+.notes code{font-size:.9em;overflow-wrap:anywhere}
+.note-table code{white-space:nowrap}
+.notes pre code{white-space:pre-wrap}
+.notes pre{margin:.7em 0;max-width:100%;overflow-x:auto}
+.notes sup,.notes sub{font-size:.72em;line-height:0}
+.ov{text-decoration:overline;text-decoration-thickness:1.5px;text-underline-offset:2px}
+.notes .ov{text-decoration-skip-ink:none}
+.table-wrap{overflow-x:auto;margin:.8em 0;border:1px solid var(--line);border-radius:var(--radius-sm);-webkit-overflow-scrolling:touch}
+.note-table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.6}
+.note-table th,.note-table td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.note-table th{background:var(--panel-2);font-weight:700;white-space:nowrap}
+.note-table tbody tr:last-child td{border-bottom:0}
+.note-table tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg-soft) 45%,transparent)}
+.note-table.ltr{font-family:"Plex Arabic Only",ui-monospace,Menlo,Consolas,monospace}
+.note-table.ltr th,.note-table.ltr td{text-align:center}
+.note-table code{background:none;padding:0}
+.note-example{border:1px solid var(--accent-line);border-radius:var(--radius-sm);padding:12px 16px;margin:1em 0;background:var(--panel-2)}
+.note-example-title{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--accent);margin-bottom:4px}
+.note-example>:last-child{margin-bottom:0}
+.note-example .disclosure{margin-top:10px}
+.note-details{margin:.8em 0}
+.note-details>summary{color:var(--accent);min-height:44px}
+.note-callout{display:flex;gap:10px;align-items:flex-start;border-radius:var(--radius-sm);padding:10px 14px;margin:1em 0;background:var(--accent-soft)}
+.note-callout>.icon{flex:none;margin-top:6px;color:var(--accent)}
+.note-callout>div{min-width:0;flex:1}
+.note-callout-title{display:block}
+.note-callout p{margin:.2em 0}
+.note-warn{background:var(--warn-soft)}.note-warn>.icon{color:var(--warn)}
+.note-exam{background:var(--ok-soft)}.note-exam>.icon{color:var(--ok)}
+.note-note{background:var(--bg-soft)}.note-note>.icon{color:var(--muted)}
+.page-ref{font-size:.85em;white-space:nowrap}
+.page-ref::before{content:"↗ "}
+.toc{margin:0;padding-inline-start:1.3em;display:grid;gap:4px;font-size:.93rem;line-height:1.6}
+.toc a{color:var(--ink);text-decoration:none}
+.toc a:hover{color:var(--accent);text-decoration:underline}
+.toc li::marker{color:var(--muted)}
+.toc-card .card-title h3{display:flex;align-items:center;gap:8px}
+.toc-inline{margin-bottom:14px}
+@media (min-width:1200px){.toc-inline{display:none}.lecture-aside{max-height:calc(100vh - 48px);overflow:auto}}
+@media (max-width:1199.98px){.toc-card{display:none}}
+
 /* صفحة المراجعة */
 .eq{direction:ltr;text-align:left;overflow:auto;font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--bg-soft);padding:12px 14px;border-radius:var(--radius-sm);line-height:1.9;unicode-bidi:isolate}
 
@@ -422,6 +481,12 @@ a.session:hover{border-color:var(--s,var(--accent))}
   .disclosure:not([open])>*:not(summary){display:block}
   pre{background:#f3f3f3;color:#000;border:1px solid #ddd}
   a{color:#000}
+  .lecture-aside,#quiz,.toc-inline,.page-ref{display:none!important}
+  .lecture-layout{display:block}
+  .notes-card{break-inside:auto;border:0;padding:0}
+  .note-example,.note-callout,.table-wrap,.note-details{break-inside:avoid}
+  .notes h2,.notes h3{break-after:avoid}
+  .note-table th{background:#eee}
 }
 
 /* تقليل الحركة */

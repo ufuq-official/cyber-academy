@@ -112,11 +112,13 @@ function lectureView(id){
   const teacher=e.teacher||s.teacher;
   const notes=store.get('caNotes',{});const note=notes&&typeof notes==='object'?String(notes[e.id]||''):'';
   const primary=pdf?'<a class="btn btn-primary" href="'+readerLink(e)+'">'+icon('book-open')+'اقرأ المحاضرة</a>':e.review?'<a class="btn btn-primary" href="'+esc(e.review)+'">'+icon('book-open')+'افتح المراجعة الكاملة</a>':'';
-  const summary=l?'<section class="card"><div class="card-title"><span class="subject-tile">'+icon('lightbulb')+'</span><h2>ملخص المحاضرة</h2></div><p>'+esc(l.summary)+'</p><ul class="points">'+l.points.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul><h3>مثال</h3><pre>'+esc(l.example)+'</pre></section>':
+  const summary='<section class="card notes-card" id="notes" aria-busy="true"><div class="card-title"><span class="subject-tile">'+icon('book-open')+'</span><h2>شرح المحاضرة</h2></div><p class="muted">جارٍ تحميل الشرح…</p></section>';
+  const shortSummary=l?'<section class="card"><div class="card-title"><span class="subject-tile">'+icon('lightbulb')+'</span><h2>ملخص المحاضرة</h2></div><p>'+esc(l.summary)+'</p><ul class="points">'+l.points.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul><h3>مثال</h3><pre>'+esc(l.example)+'</pre></section>':
     '<div class="callout">'+icon('file-text')+'<p>لا يوجد ملخص مكتوب لهذه المحاضرة بعد. يمكنك قراءة الملف الأصلي كاملاً من زر «اقرأ المحاضرة».</p></div>';
   const code=(codeExamples[e.id]||[]).map((c,k)=>'<details class="disclosure"><summary>'+icon('code-xml')+'<span>مثال برمجي: '+esc(c[0])+'</span></summary><div class="disclosure-body"><pre>'+esc(c[1])+'</pre><div class="btn-row" style="margin-bottom:10px"><button type="button" class="btn btn-sm" data-copy="'+k+'">'+icon('copy')+'نسخ الكود</button></div><small>الناتج:</small><pre>'+esc(c[2])+'</pre></div></details>').join('');
   const codeBlock=code?'<section class="card"><div class="card-title"><span class="subject-tile">'+icon('code-xml')+'</span><h2>أمثلة برمجية</h2></div>'+code+'</section>':'';
   const quiz=l?'<section class="card" id="quiz"><div class="card-title"><span class="subject-tile">'+icon('list-checks')+'</span><h2>سؤال تدريبي</h2></div><p style="font-weight:700">'+esc(l.question)+'</p><div class="options" role="group" aria-label="الخيارات">'+shuffle(l.options.map((o,k)=>({o,k}))).map((x,n)=>'<button type="button" class="option" data-option="'+x.k+'"><span class="key">'+LETTERS[n]+'</span><span>'+esc(x.o)+'</span></button>').join('')+'</div><p class="feedback" data-feedback aria-live="polite"></p><a class="btn btn-soft" href="study.html?lecture='+encodeURIComponent(l.id)+'">'+icon('graduation-cap')+'تدرّب على المحاضرة في مركز الدراسة</a></section>':'';
+  const tocCard='<section class="card toc-card" id="toc-aside" hidden><div class="card-title"><h3>'+icon('list')+'محتويات الشرح</h3></div><nav aria-label="محتويات الشرح"><ol class="toc" data-toc></ol></nav></section>';
   const fileCard=pdf?'<section class="card"><div class="card-title"><h3>ملف المحاضرة</h3></div><div class="stack" style="gap:8px">'+
       '<a class="btn btn-block" href="'+pdfPath(e)+'" target="_blank" rel="noopener">'+icon('external-link')+'فتح PDF في المتصفح</a>'+
       '<a class="btn btn-block" href="'+pdfPath(e)+'" download>'+icon('download')+'تحميل PDF</a>'+
@@ -131,11 +133,37 @@ function lectureView(id){
         '<div class="meta"><span class="subject-tile" style="width:30px;height:30px;border-radius:9px">'+icon(s.icon)+'</span><span class="badge">'+esc(s.name)+'</span><span class="badge">'+esc(e.no)+'</span>'+(pdf?'<span class="badge">'+e.pages+' صفحة</span>':'<span class="badge badge-warn">مراجعة فقط</span>')+'</div>'+
         '<h1 tabindex="-1">'+bidi(e.title)+'</h1>'+
         '<div class="source">'+esc(e.source)+(teacher?' · '+esc(teacher):'')+'</div>'+
-        '<div class="lecture-actions">'+primary+'<button type="button" class="btn" data-done aria-pressed="'+done.has(e.id)+'">'+doneLabel(e.id)+'</button>'+(l?'<a class="btn" href="#quiz">'+icon('list-checks')+'اختبر نفسك</a>':'')+(l?'<button type="button" class="btn btn-ghost" data-print>'+icon('printer')+'طباعة الملخص</button>':'')+'</div>'+
+        '<div class="lecture-actions">'+primary+'<button type="button" class="btn" data-done aria-pressed="'+done.has(e.id)+'">'+doneLabel(e.id)+'</button>'+(l?'<a class="btn" href="#quiz">'+icon('list-checks')+'اختبر نفسك</a>':'')+'<button type="button" class="btn btn-ghost" data-print>'+icon('printer')+'طباعة الشرح</button>'+'</div>'+
       '</header>',
     search:false,
-    body:'<div class="lecture-layout" data-lecture="'+e.id+'"><div class="stack">'+summary+codeBlock+quiz+'</div><aside class="lecture-aside stack">'+fileCard+noteCard+'</aside></div>'+pager
+    after:()=>loadNotes(e,shortSummary),
+    body:'<div class="lecture-layout" data-lecture="'+e.id+'"><div class="stack">'+summary+codeBlock+quiz+'</div><aside class="lecture-aside stack">'+tocCard+fileCard+noteCard+'</aside></div>'+pager
   };
+}
+/* شرح المحاضرة: ملف notes/<id>.md يُعرض بعارض caNotes. إن لم يوجد يظهر الملخص القصير القديم. */
+const NOTES_V='080'; // يطابق V في sw.js
+const notesCache=new Map();
+function fetchNotes(id){
+  if(!notesCache.has(id))notesCache.set(id,fetch('notes/'+encodeURIComponent(id)+'.md?v='+NOTES_V).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).catch(err=>{notesCache.delete(id);throw err}));
+  return notesCache.get(id);
+}
+function loadNotes(e,fallback){
+  const box=$('notes');if(!box)return;
+  fetchNotes(e.id).then(md=>{
+    if($('notes')!==box)return;
+    const out=window.caNotes.render(md,{page:hasPdf(e)?n=>readerLink(e,n):null});
+    const toc=out.toc.map(t=>'<li><a href="#'+t.id+'">'+t.html+'</a></li>').join('');
+    box.removeAttribute('aria-busy');
+    box.innerHTML='<div class="card-title"><span class="subject-tile">'+icon('book-open')+'</span><h2>شرح المحاضرة</h2></div>'+
+      (out.toc.length>2?'<details class="disclosure toc-inline"><summary>'+icon('list')+'<span>محتويات الشرح ('+out.toc.length+' أقسام)</span></summary><div class="disclosure-body"><ol class="toc">'+toc+'</ol></div></details>':'')+
+      '<div class="notes">'+out.html+'</div>';
+    const aside=$('toc-aside');
+    if(aside&&out.toc.length>2){aside.querySelector('[data-toc]').innerHTML=toc;aside.hidden=false}
+    if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+  }).catch(()=>{
+    if($('notes')!==box)return;
+    box.outerHTML=fallback||'<div class="callout">'+icon('file-text')+'<p>تعذر تحميل الشرح الآن. تأكد من الاتصال، أو اقرأ الملف الأصلي من زر «اقرأ المحاضرة».</p></div>';
+  });
 }
 function doneLabel(id){return done.has(id)?icon('circle-check')+'تمت الدراسة':icon('check')+'تحديد كمكتملة'}
 function toolsView(){
@@ -160,12 +188,14 @@ function parse(){
   if(v==='all'||v==='tools')return {name:v};
   return {name:'home'};
 }
+let rendered=null;
 function render(focus){
-  const r=parse();current=r;
+  const r=parse();current=r;rendered=location.search;
   const v=r.name==='lecture'?lectureView(r.id):r.name==='subject'?subjectView(r.id):r.name==='all'?allView():r.name==='tools'?toolsView():homeView();
   view.innerHTML=v.head+(v.search?searchBox():'')+'<div id="view-body">'+v.body+'</div>';
   tools.hidden=r.name!=='tools';
   const s=$('search');if(s)s.addEventListener('input',onSearch);
+  if(v.after)v.after();
   const e=r.name==='lecture'?byId.get(r.id):null;
   setActive(r.name==='lecture'?'lecture:'+r.id+':'+e.subject:r.name==='subject'?'subject:'+r.id:r.name);
   const t=r.name==='lecture'?e.title:r.name==='subject'?subjectMap.get(r.id).name:r.name==='all'?'كل المحاضرات':r.name==='tools'?'مختبر الأدوات':'';
@@ -216,7 +246,7 @@ document.addEventListener('click',ev=>{
     }).catch(()=>window.CA.toast('تعذر حفظ الملف. تأكد من الاتصال وحاول مجدداً.')).finally(()=>{b.disabled=false});
   }
 });
-window.addEventListener('popstate',()=>{bodyCache='';render(true)});
+window.addEventListener('popstate',()=>{if(location.search===rendered)return;bodyCache='';render(true)});
 window.addEventListener('pageshow',e=>{if(e.persisted){saved=store.get('cyberDone',[]);done=new Set(Array.isArray(saved)?saved.filter(id=>byId.has(id)):[]);render(false)}});
 
 /* ---------- مختبر الأدوات ---------- */
