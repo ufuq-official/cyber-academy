@@ -56,11 +56,12 @@ function homeView(){
   const page=le&&Number.isSafeInteger(last.page)&&last.page>=1?last.page:null;
   const resume=page?'<a class="resume" href="'+readerLink(le,page)+'" style="text-decoration:none;color:inherit"><span class="ring">'+icon('history')+'</span><span class="body"><h2>أكمل من حيث توقفت</h2><p>'+bidi(le.title)+' · الصفحة '+page+'</p></span>'+icon('chevron-left','chev')+'</a>':'';
   const latest=entries.slice(-3).reverse().map(row).join('');
+  const today=todayCard();
   return {
-    head:'<section class="hero"><div><div class="eyebrow">2026 – 2027 · المرحلة الأولى</div><h1 tabindex="-1">مكتبة المحاضرات</h1><p class="lead">محاضرات المرحلة الأولى في مكان واحد: اقرأ الملف الأصلي، راجع الملخص، واختبر فهمك. كل تقدمك يُحفظ على جهازك.</p></div>'+
+    head:'<section class="hero"><div><div class="eyebrow"><bdi dir="ltr">2026 – 2027</bdi> · المرحلة الأولى</div><h1 tabindex="-1">مكتبة المحاضرات</h1><p class="lead">محاضرات المرحلة الأولى في مكان واحد: اقرأ الملف الأصلي، راجع الملخص، واختبر فهمك. كل تقدمك يُحفظ على جهازك.</p></div>'+
       '<div class="stats"><span class="stat">'+icon('layers')+'<b>'+subjects.length+'</b> مواد</span><span class="stat">'+icon('file-text')+'<b>'+total+'</b> محاضرة</span><span class="stat">'+icon('circle-check')+'أنجزت <b>'+n+'</b> من '+total+'</span></div></section>',
     search:true,
-    body:resume+
+    body:resume+today+
       '<section class="section"><div class="section-head"><h2>المواد الدراسية</h2></div><div class="grid subject-grid">'+subjects.map(subjectCard).join('')+'</div></section>'+
       '<section class="section"><div class="section-head"><h2>أحدث المحاضرات</h2><a href="./?view=all">عرض الكل</a></div><div class="lecture-list">'+latest+'</div></section>'+
       '<section class="section"><div class="section-head"><h2>أدوات الدراسة</h2></div><div class="quick">'+
@@ -69,6 +70,21 @@ function homeView(){
         '<a href="study.html?tab=dash"><span class="subject-tile">'+icon('chart-no-axes-column')+'</span><span>تقدمي<small>ما أنجزته في كل مادة</small></span></a>'+
       '</div></section>'
   };
+}
+function todayCard(){
+  const st=window.CA.scheduleStatus();if(!st)return '';
+  const {DAY_NAMES,toMin,timeRange,sessionCard,untilText}=window.CA;
+  const dayWord=()=>st.nextOffset===1?'غداً ('+DAY_NAMES[st.next.day]+')':'يوم '+DAY_NAMES[st.next.day];
+  const state=x=>st.current===x?'now':toMin(x.end)<=st.now.min?'past':st.next===x?'next':'';
+  let inner;
+  if(st.today.length){
+    const left=st.today.filter(x=>toMin(x.end)>st.now.min);
+    const hint=st.current?'<p class="muted" style="margin:0">'+esc(st.current.name)+' الآن، تنتهي '+untilText(toMin(st.current.end)-st.now.min)+'.</p>':left.length&&st.next&&st.nextOffset===0?'<p class="muted" style="margin:0">المحاضرة التالية '+untilText(toMin(st.next.start)-st.now.min)+'.</p>':!left.length?'<p class="muted" style="margin:0">انتهت محاضرات اليوم.'+(st.next?' التالية: '+esc(st.next.name)+' '+dayWord()+'، '+timeRange(st.next.start,st.next.end)+'.':'')+'</p>':'';
+    inner=hint+'<div class="sessions">'+st.today.map(x=>sessionCard(x,state(x))).join('')+'</div>';
+  }else{
+    inner='<div class="callout">'+icon('calendar-days')+'<p>لا توجد محاضرات اليوم.'+(st.next?' أقرب محاضرة: <b>'+esc(st.next.name)+'</b> '+dayWord()+'، '+timeRange(st.next.start,st.next.end)+'.':'')+'</p></div>';
+  }
+  return '<section class="section"><div class="section-head"><h2>محاضرات اليوم · '+st.dayName+'</h2><a href="schedule.html">الجدول الكامل</a></div><div class="card today-card">'+inner+'</div></section>';
 }
 function allView(){
   return {

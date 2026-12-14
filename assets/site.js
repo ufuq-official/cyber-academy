@@ -24,12 +24,14 @@ const store={
 const nav=[
   {key:'home',href:'./',label:'الرئيسية',icon:'house'},
   {key:'all',href:'./?view=all',label:'كل المحاضرات',icon:'library-big'},
+  {key:'schedule',href:'schedule.html',label:'الجدول الأسبوعي',icon:'calendar-days'},
   {key:'study',href:'study.html',label:'مركز الدراسة',icon:'graduation-cap'},
   {key:'tools',href:'./?view=tools',label:'مختبر الأدوات',icon:'flask-conical'}
 ];
 const bottom=[
   {key:'home',href:'./',label:'الرئيسية',icon:'house'},
   {key:'all',href:'./?view=all',label:'المحاضرات',icon:'library-big'},
+  {key:'schedule',href:'schedule.html',label:'الجدول',icon:'calendar-days'},
   {key:'study',href:'study.html',label:'الدراسة',icon:'graduation-cap'},
   {key:'tools',href:'./?view=tools',label:'الأدوات',icon:'flask-conical'}
 ];
@@ -187,7 +189,51 @@ async function removePdf(file){
   await c.delete(new URL('lectures/'+encodeURIComponent(file),d.baseURI).href);
 }
 
-window.CA={VERSION,esc,store,icon,setActive,toast,cachedPdfs,savePdf,removePdf,setMenu};
+
+/* ---------- الجدول الأسبوعي (يعمل إذا حُمّل schedule.js) ---------- */
+const DAY_NAMES={6:'السبت',0:'الأحد',1:'الاثنين',2:'الثلاثاء',3:'الأربعاء',4:'الخميس',5:'الجمعة'};
+const toMin=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
+function clock(t){const [h,m]=t.split(':').map(Number);return ((h+11)%12+1)+':'+String(m).padStart(2,'0')}
+const period=t=>toMin(t)<720?'ص':'م';
+function timeRange(a,b){return period(a)===period(b)?clock(a)+' – '+clock(b)+' '+period(a):clock(a)+' '+period(a)+' – '+clock(b)+' '+period(b)}
+/* الوقت الحالي بتوقيت بغداد مهما كانت منطقة الجهاز. */
+function nowBaghdad(){
+  try{
+    const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Baghdad',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    const get=t=>parts.find(p=>p.type===t).value;
+    return {day:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(get('weekday')),min:(+get('hour'))*60+(+get('minute'))};
+  }catch{const d=new Date();return {day:d.getDay(),min:d.getHours()*60+d.getMinutes()}}
+}
+function scheduleStatus(){
+  if(typeof schedule==='undefined')return null;
+  const now=nowBaghdad();
+  const sorted=schedule.slice().sort((a,b)=>toMin(a.start)-toMin(b.start));
+  const today=sorted.filter(s=>s.day===now.day);
+  const current=today.find(s=>toMin(s.start)<=now.min&&now.min<toMin(s.end))||null;
+  let next=null,nextOffset=0;
+  for(let off=0;off<8&&!next;off++){
+    const day=(now.day+off)%7;
+    next=sorted.find(s=>s.day===day&&(off>0||toMin(s.start)>now.min))||null;
+    if(next)nextOffset=off;
+  }
+  return {now,today,current,next,nextOffset,dayName:DAY_NAMES[now.day]};
+}
+function untilText(mins){
+  if(mins<60)return 'بعد '+mins+' دقيقة';
+  const h=Math.floor(mins/60),m=mins%60;
+  return 'بعد '+(h===1?'ساعة':h===2?'ساعتين':h+' ساعات')+(m?' و'+m+' دقيقة':'');
+}
+
+function sessionCard(x,state){
+  const linked=subjectsList.some(su=>su.id===x.subject);
+  const tag=linked?'a':'div';
+  const tagLabel=state==='now'?'<span class="badge badge-accent tag">الآن</span>':state==='next'?'<span class="badge tag">التالية</span>':'';
+  return '<'+tag+' class="session'+(state==='past'?' is-past':state==='now'?' is-now':'')+'" data-subject="'+esc(x.subject)+'"'+(linked?' href="./?subject='+esc(x.subject)+'"':'')+'>'+tagLabel+
+    '<span class="time">'+timeRange(x.start,x.end)+'</span><span class="name">'+esc(x.name)+'</span><span class="en">'+esc(x.en)+'</span>'+
+    '<span class="info"><span>'+icon('graduation-cap')+' <span class="ltr">'+esc(x.teacher)+'</span></span><span>'+icon(x.type==='Lab'?'flask-conical':'house')+' '+(x.type==='Lab'?'مختبر':'قاعة')+' <span class="ltr">'+esc(x.room)+'</span></span></span></'+tag+'>';
+}
+
+window.CA={VERSION,esc,store,icon,setActive,toast,cachedPdfs,savePdf,removePdf,setMenu,DAY_NAMES,toMin,timeRange,nowBaghdad,scheduleStatus,untilText,sessionCard};
 
 renderShell();bindMenu();bindTheme();applyTheme();registerSW();
 if(page&&page!=='home')setActive(page);

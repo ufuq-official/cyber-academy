@@ -7,11 +7,11 @@
  *   lesson: معرّف الملخص في lessons.js إذا كان مختلفاً عن معرّف المحاضرة.
  */
 const subjects=[
-  {id:'security',code:'01',icon:'shield-check',name:'أمن البيانات',en:'Data Security Principles'},
+  {id:'security',code:'01',icon:'shield-check',name:'أمن البيانات',en:'Data Security Principles',teacher:'Dr Ahssan Ahmed'},
   {id:'cpp',code:'02',icon:'code-xml',name:'البرمجة',en:'Programming Fundamentals I (C++)',teacher:'M.Sc. Mohamed Qasim Mohamed'},
   {id:'logic',code:'03',icon:'binary',name:'المنطق الرقمي',en:'Digital Logic',teacher:'Asst. Prof. Dr. Muhannad Kamil'},
-  {id:'computer',code:'04',icon:'cpu',name:'تركيب الحاسوب',en:'Computer Organization'},
-  {id:'math',code:'05',icon:'sigma',name:'الرياضيات',en:'Mathematics · Calculus'}
+  {id:'computer',code:'04',icon:'cpu',name:'تركيب الحاسوب',en:'Computer Organization',teacher:'MSc Sadrodin Mohammad'},
+  {id:'math',code:'05',icon:'sigma',name:'الرياضيات',en:'Mathematics · Calculus I',teacher:'MSc Abrar Ali'}
 ];
 
 const library=[

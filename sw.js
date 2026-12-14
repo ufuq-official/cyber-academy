@@ -7,10 +7,10 @@ const SHELL_CACHE=VERSION+'-shell';
 const RUNTIME_CACHE=VERSION+'-runtime';
 const PDF_CACHE='ca-pdfs';
 const V='?v=070';
-const PAGES=['./','study.html','reader.html','math-limits.html'];
+const PAGES=['./','study.html','schedule.html','reader.html','math-limits.html'];
 const ASSETS=[
-  'assets/site.css'+V,'assets/theme-init.js'+V,'assets/icons.js'+V,'assets/site.js'+V,'assets/home.js'+V,'assets/study.js'+V,'assets/reader.js'+V,'assets/review.js'+V,
-  'library.js'+V,'lessons.js'+V,'practice.js'+V,
+  'assets/site.css'+V,'assets/theme-init.js'+V,'assets/icons.js'+V,'assets/site.js'+V,'assets/home.js'+V,'assets/study.js'+V,'assets/reader.js'+V,'assets/review.js'+V,'assets/schedule-page.js'+V,
+  'library.js'+V,'lessons.js'+V,'practice.js'+V,'schedule.js'+V,
   'assets/fonts/plex-arabic-arabic-400.woff2','assets/fonts/plex-arabic-arabic-500.woff2','assets/fonts/plex-arabic-arabic-700.woff2',
   'assets/fonts/plex-arabic-latin-400.woff2','assets/fonts/plex-arabic-latin-500.woff2','assets/fonts/plex-arabic-latin-700.woff2',
   'assets/icons/icon.svg','assets/icons/icon-192.png','manifest.webmanifest',
