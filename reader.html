@@ -1,17 +1,57 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>قارئ المحاضرات | Cyber Academy</title><style>
-:root{color-scheme:light;--bg:#f6f4ee;--ink:#202d2b;--panel:#fffdf8;--accent:#166c54;--border:#c8d5ce}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Tahoma,Arial,sans-serif}header,main,footer{max-width:1100px;margin:auto;padding:14px}header{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font-size:clamp(21px,5vw,34px);margin:8px 0}a{color:var(--accent)}button,input,select{font:inherit;border:1px solid var(--border);border-radius:8px;min-height:44px;padding:8px 12px;background:var(--panel);color:var(--ink)}button{cursor:pointer}button:disabled{opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.controls{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px;margin:10px 0}.controls input{width:78px;text-align:center}.stage{overflow:auto;background:#dce3df;min-height:180px;border-radius:10px;padding:5px;direction:ltr;text-align:center;touch-action:pan-x pan-y pinch-zoom}canvas{display:block;margin:auto;background:white;box-shadow:0 2px 12px #0002;max-width:none}.links{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}#status{padding:8px 0}small{opacity:.85}footer{font-size:13px}[hidden]{display:none!important}label{display:inline-block}.primary{background:var(--accent);color:white} @media(max-width:500px){header,main,footer{padding:8px}.controls{padding:7px;gap:5px}button,input,select{padding:7px 9px}.stage{padding:3px}}
-</style></head><body><header><a href="./">↩ مكتبة المحاضرات</a><b>CYBER ACADEMY</b></header><main><h1 id="title">قارئ المحاضرات</h1><div class="links"><a id="native" target="_blank" rel="noopener">فتح PDF الأصلي</a><a id="download" download>تحميل PDF</a><a id="backup" target="_blank" rel="noopener noreferrer">نسخة GitHub</a><a id="guide" href="math-limits.html" hidden>مراجعة المحاضرة الثالثة</a></div><p id="status" role="status" aria-live="polite">جارٍ تهيئة قارئ المحاضرات…</p><div id="controls" class="controls" hidden><button id="prev">السابق</button><label>صفحة <input id="page" type="number" min="1" value="1" inputmode="numeric"></label><span id="count">/ —</span><button id="next" class="primary">التالي</button><button id="minus" aria-label="تصغير">−</button><button id="plus" aria-label="تكبير">+</button><button id="fit">ملاءمة</button></div><div id="stage" class="stage" hidden><canvas id="canvas" aria-label="صفحة المحاضرة"></canvas></div><p><small>يعرض القارئ صفحة واحدة كل مرة لتقليل استهلاك ذاكرة الهاتف. استخدم أزرار التنقل أو التكبير.</small></p><details id="help"><summary>خيارات عند تعذر القراءة</summary><p>جرّب فتح الملف الأصلي أو نسخة GitHub بالأعلى. يمكنك أيضاً قراءة ملف PDF محفوظ على جهازك (لا يتم رفعه إلى الخادم).</p><input type="file" id="local" accept="application/pdf,.pdf"><button id="retry">إعادة المحاولة</button></details></main><footer>إعداد وتطوير: عباس الموسوي · @WM3H · v0.4</footer><script src="library.js?v=050"></script><script>
-(function(){
-'use strict';const $=id=>document.getElementById(id), file=new URLSearchParams(location.search).get('file')||'', entry=typeof library!=='undefined'?library.find(x=>x[4]===file):null,valid=!!entry&&/^\d{2}\.pdf$/.test(file), raw='https://raw.githubusercontent.com/ufuq-official/cyber-academy/main/lectures/'+encodeURIComponent(file), localUrl=new URL('lectures/'+encodeURIComponent(file),location.href).href, base='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/', alternate='https://unpkg.com/pdfjs-dist@4.10.38/';
-const requestedPage = Number(new URLSearchParams(location.search).get('page'));
-let lib=null,pdf=null,n=1,zoom=1,serial=0,renderTask=null,loadSerial=0,lastSource=null,selectedFile=null,timer=null,loadingTask=null;
-function status(s){$('status').textContent=s}function controls(show){$('controls').hidden=!show;$('stage').hidden=!show}function sync(){if(!pdf)return;$('page').value=n;$('page').max=pdf.numPages;$('count').textContent='/ '+pdf.numPages;$('prev').disabled=n<=1;$('next').disabled=n>=pdf.numPages;$('minus').disabled=zoom<=.75;$('plus').disabled=zoom>=3}
-if(valid){$('title').textContent=entry[2];$('native').href=localUrl;$('download').href=localUrl;$('backup').href='https://github.com/ufuq-official/cyber-academy/blob/main/lectures/'+encodeURIComponent(file);$('guide').hidden=file!=='17.pdf'}else{for(const id of ['native','download','backup','retry'])$(id).hidden=true;status('لم تُحدد محاضرة صحيحة. ارجع إلى المكتبة أو اختر ملفاً محلياً.');$('help').open=true}
-async function engine(){if(lib)return lib;let host=base;try{lib=await import(host+'legacy/build/pdf.min.mjs')}catch{host=alternate;lib=await import(host+'legacy/build/pdf.min.mjs')}lib.GlobalWorkerOptions.workerSrc=host+'legacy/build/pdf.worker.min.mjs';return lib}
-async function fetchBytes(url){const controller=new AbortController(),t=setTimeout(()=>controller.abort(),30000);try{const r=await fetch(url,{signal:controller.signal,cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);const buf=await r.arrayBuffer();const signature=new TextDecoder().decode(new Uint8Array(buf,0,Math.min(1024,buf.byteLength)));if(!signature.includes('%PDF-'))throw Error('Not a PDF');return buf}finally{clearTimeout(t)}}
-async function draw(){if(!pdf)return;const ticket=++serial;const previous=renderTask;if(previous){previous.cancel();try{await previous.promise}catch{}}if(ticket!==serial)return;sync();const page=await pdf.getPage(n);if(ticket!==serial)return;const box=$('stage'),canvas=$('canvas'),v=page.getViewport({scale:1}),css=Math.max(160,box.clientWidth-12)/v.width*zoom,ratio=Math.min(window.devicePixelRatio||1,2),scale=Math.min(css*ratio,Math.sqrt(4500000/(v.width*v.height))),view=page.getViewport({scale});canvas.width=Math.max(1,Math.floor(view.width));canvas.height=Math.max(1,Math.floor(view.height));canvas.style.width=Math.floor(v.width*css)+'px';canvas.style.height=Math.floor(v.height*css)+'px';const task=page.render({canvasContext:canvas.getContext('2d',{alpha:false}),viewport:view});renderTask=task;try{await task.promise;if(ticket===serial){status('الصفحة '+n+' من '+pdf.numPages);if(lastSource!=='local'){try{localStorage.setItem('caLastRead',JSON.stringify({file,page:n}))}catch{}}box.scrollLeft=0;box.scrollTop=0}}catch(e){if(e.name!=='RenderingCancelledException'&&ticket===serial)status('تعذر عرض الصفحة. استخدم رابط PDF الأصلي أو أعد المحاولة.')}finally{if(renderTask===task)renderTask=null;page.cleanup()}}
-function safeDraw(){draw().catch(()=>status('تعذر رسم الصفحة. جرّب الرابط الأصلي أو إعادة المحاولة.'))}
-async function openFile(local){const ticket=++loadSerial;++serial;if(renderTask){renderTask.cancel();try{await renderTask.promise}catch{}}if(loadingTask){try{await loadingTask.destroy()}catch{}}pdf=null;controls(false);status('جارٍ تحميل المحاضرة…');try{const api=await engine();if(ticket!==loadSerial)return;let data;if(local){data=await local.arrayBuffer();lastSource='local'}else{try{data=await fetchBytes(localUrl);lastSource='site'}catch{data=await fetchBytes(raw);lastSource='github'}}if(ticket!==loadSerial)return;const task=api.getDocument({data:new Uint8Array(data),isEvalSupported:false,enableXfa:false,verbosity:0,cMapUrl:base+'cmaps/',cMapPacked:true,standardFontDataUrl:base+'standard_fonts/'});loadingTask=task;const doc=await task.promise;if(ticket!==loadSerial){await doc.destroy();return}pdf=doc;n=local||!Number.isSafeInteger(requestedPage)?1:Math.max(1,Math.min(doc.numPages,requestedPage));zoom=1;controls(true);await draw()}catch(e){if(ticket!==loadSerial)return;status(file==='17.pdf'&&!local?'الملف الأصلي الجديد غير متاح بعد في المستودع، أو تعذر الاتصال. المراجعة متاحة من الرابط أعلاه.':'تعذر تحميل القارئ أو المحاضرة. استخدم روابط PDF الأصلية أو نسخة GitHub أعلاه، أو أعد المحاولة.');$('help').open=true}}
-function go(p){if(!pdf)return;n=Math.min(pdf.numPages,Math.max(1,Math.trunc(Number(p)||n)));safeDraw()}$('prev').onclick=()=>go(n-1);$('next').onclick=()=>go(n+1);$('page').onchange=()=>go($('page').value);$('plus').onclick=()=>{zoom=Math.min(3,zoom+.25);safeDraw()};$('minus').onclick=()=>{zoom=Math.max(.75,zoom-.25);safeDraw()};$('fit').onclick=()=>{zoom=1;safeDraw()};$('local').onchange=()=>{const f=$('local').files[0];if(f){selectedFile=f;openFile(f)}};$('retry').onclick=()=>openFile(selectedFile);window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(safeDraw,220)});if(valid)openFile(null);
-})();
-</script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>قارئ المحاضرات | Cyber Academy</title>
+<meta name="description" content="اقرأ محاضرات المرحلة الأولى صفحة بصفحة على الجوال أو الحاسوب.">
+<meta name="theme-color" content="#f5f3ec">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/theme-init.js?v=070"></script>
+<link rel="stylesheet" href="assets/site.css?v=070">
+</head>
+<body data-page="reader">
+<div class="app">
+<div class="main">
+<main id="content" class="content" tabindex="-1">
+  <nav class="breadcrumbs" aria-label="مسار التنقل" id="crumbs"><a href="./">الرئيسية</a></nav>
+  <h1 id="title" style="font-size:clamp(1.3rem,1rem + 1.4vw,1.9rem)">قارئ المحاضرات</h1>
+  <div class="btn-row" id="links">
+    <a class="btn btn-sm" id="lecture-page" href="./" hidden>صفحة المحاضرة والملخص</a>
+    <a class="btn btn-sm" id="native" target="_blank" rel="noopener">فتح PDF في المتصفح</a>
+    <a class="btn btn-sm" id="download" download>تحميل PDF</a>
+  </div>
+
+  <div id="controls" class="reader-bar" hidden>
+    <button type="button" class="btn btn-icon" id="prev" aria-label="الصفحة السابقة" title="السابقة"></button>
+    <label class="page-input"><span>صفحة</span><input id="page" type="number" min="1" value="1" inputmode="numeric" aria-label="رقم الصفحة"><span id="count">من —</span></label>
+    <button type="button" class="btn btn-icon btn-primary" id="next" aria-label="الصفحة التالية" title="التالية"></button>
+    <span class="sep" aria-hidden="true"></span>
+    <button type="button" class="btn btn-icon" id="minus" aria-label="تصغير" title="تصغير"></button>
+    <button type="button" class="btn btn-sm" id="fit" title="ملاءمة العرض">ملاءمة</button>
+    <button type="button" class="btn btn-icon" id="plus" aria-label="تكبير" title="تكبير"></button>
+    <button type="button" class="btn btn-icon" id="fullscreen" aria-label="ملء الشاشة" title="ملء الشاشة"></button>
+  </div>
+  <p id="status" class="reader-status" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span> جارٍ تجهيز قارئ المحاضرات…</p>
+  <div id="stage" class="stage" hidden><canvas id="canvas" role="img" aria-label="صفحة المحاضرة"></canvas></div>
+  <p class="muted" style="margin-top:12px"><small>يعرض القارئ صفحة واحدة كل مرة لتوفير ذاكرة الجوال. للتنقل استخدم الأزرار، أو مفاتيح الأسهم و<kbd>PageUp</kbd>/<kbd>PageDown</kbd> في لوحة المفاتيح. كل محاضرة تفتحها تُحفظ تلقائياً للقراءة دون إنترنت.</small></p>
+  <details class="disclosure" id="help">
+    <summary>تعذّرت القراءة؟</summary>
+    <div class="disclosure-body">
+      <p>جرّب فتح الملف في المتصفح أو تحميله من الأزرار بالأعلى، أو <a id="backup" target="_blank" rel="noopener noreferrer">النسخة الاحتياطية على GitHub</a>. ويمكنك أيضاً فتح ملف PDF محفوظ على جهازك (لا يُرفع إلى أي خادم).</p>
+      <label class="field"><span>ملف PDF من جهازك</span><input type="file" id="local" accept="application/pdf,.pdf"></label>
+      <button type="button" class="btn" id="retry">إعادة المحاولة</button>
+    </div>
+  </details>
+</main>
+</div>
+</div>
+<script src="assets/icons.js?v=070"></script>
+<script src="library.js?v=070"></script>
+<script src="assets/site.js?v=070"></script>
+<script src="assets/reader.js?v=070"></script>
+</body>
+</html>
