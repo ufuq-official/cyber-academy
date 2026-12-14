@@ -18,3 +18,6 @@ const library=[
 const codeExamples={
 p2:[['Hello World — ص 7','#include <iostream>\nusing namespace std;\nint main() {\n    cout << "Hello, World!" << endl;\n    return 0;\n}','Hello, World!'],['Many items — ص 11','#include <iostream>\nusing namespace std;\nint main() {\n    cout << "Name: " << "Ali" << endl;\n    cout << "Stage: " << 1 << endl;\n    cout << "One" << " " << "Two" << " " << "Three" << endl;\n    cout << "Line A" << endl << "Line B" << endl;\n    return 0;\n}','Name: Ali\nStage: 1\nOne Two Three\nLine A\nLine B'],['Escape sequences — ص 13','cout << "A\\nB";\ncout << "Ali\\t19";\ncout << "\\"Hi\\"";\ncout << "C:\\\\Lab";','أجزاء تعليمية توضع داخل main.']],
 p3:[['Example 1 — ص 12','#include <iostream>\nusing namespace std;\nint main() {\n    cout << "Hello, IT students!" << endl;\n    cout << "Welcome to Lab 2" << endl;\n    return 0;\n}','Hello, IT students!\nWelcome to Lab 2'],['مساحة المستطيل — مثال إضافي مبني على ص 3 و8','#include <iostream>\nusing namespace std;\nint main() {\n    double length, width;\n    cin >> length >> width;\n    cout << "Area = " << length * width << endl;\n    return 0;\n}','Input: 4 5\nOutput: Area = 20']]};
+
+// Lecture 3: source PDF is named 17.pdf in lectures/ when uploaded.
+library.push(["m3","math","النهايات — المحاضرة الثالثة (Limits)","محاضرة CYBER 3.pdf","17.pdf",18]);
