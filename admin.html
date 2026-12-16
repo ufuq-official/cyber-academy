@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نشر إعلان | Cyber Academy</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f5f3ec">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js?v=090"></script>
+<link rel="stylesheet" href="assets/site.css?v=090">
+</head>
+<body data-page="admin">
+<main class="content content-narrow admin">
+  <header class="admin-head">
+    <a class="brand" href="./" aria-label="Cyber Academy — الصفحة الرئيسية"><span class="brand-mark" id="admin-mark"></span><span class="brand-text"><b class="ltr">CYBER ACADEMY</b><small>صفحة نشر الإعلانات</small></span></a>
+  </header>
+
+  <section class="card" id="setup-box" hidden>
+    <h1>الإشعارات تحتاج إعداد مرة وحدة</h1>
+    <p class="muted" id="setup-reason"></p>
+    <ol class="admin-steps">
+      <li>بلوحة Cloudflare افتح <b dir="ltr">Storage &amp; Databases</b> ثم <b dir="ltr">KV</b>، واضغط <b dir="ltr">Create</b> وسمّيها <code dir="ltr">cyber-academy</code>.</li>
+      <li>افتح مشروع Pages مال الموقع، ثم <b dir="ltr">Settings</b> ثم <b dir="ltr">Bindings</b> ثم <b dir="ltr">Add</b> واختر <b dir="ltr">KV namespace</b>. الاسم <code dir="ltr">CA_KV</code> والمساحة اللي سويتها. سوّها للـ <b dir="ltr">Production</b> وللـ <b dir="ltr">Preview</b>.</li>
+      <li>بنفس الإعدادات افتح <b dir="ltr">Variables and Secrets</b> واضغط <b dir="ltr">Add</b>. النوع <b dir="ltr">Secret</b>، الاسم <code dir="ltr">ADMIN_KEY</code>، والقيمة كلمة مرور تختارها أنت (10 أحرف أو أكثر).</li>
+      <li>من <b dir="ltr">Deployments</b> اضغط <b dir="ltr">Retry deployment</b> على آخر نشر، وارجع لهاي الصفحة.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="login-box" hidden>
+    <h1>دخول</h1>
+    <form id="login-form" class="admin-form">
+      <input type="text" name="username" autocomplete="username" value="admin" hidden>
+      <label for="admin-key">كلمة المرور</label>
+      <input type="password" id="admin-key" autocomplete="current-password" required minlength="10" dir="ltr">
+      <label class="check"><input type="checkbox" id="remember"> <span>تذكرني على هذا الجهاز</span></label>
+      <button type="submit" class="btn btn-primary">دخول</button>
+      <p class="admin-msg" id="login-msg" role="status"></p>
+    </form>
+  </section>
+
+  <div id="panel" hidden>
+    <section class="card">
+      <div class="admin-stats" id="stats"></div>
+    </section>
+
+    <section class="card">
+      <h1>إعلان جديد</h1>
+      <form id="publish-form" class="admin-form">
+        <label for="f-type">النوع</label>
+        <select id="f-type">
+          <option value="info">إعلان</option>
+          <option value="quiz">كويز</option>
+          <option value="exam">امتحان</option>
+          <option value="lecture">محاضرة جديدة</option>
+        </select>
+        <label for="f-title">العنوان</label>
+        <input id="f-title" required maxlength="120" placeholder="مثلاً: كويز رياضيات يوم الاثنين">
+        <label for="f-body">التفاصيل <small>(اختياري)</small></label>
+        <textarea id="f-body" rows="3" class="admin-textarea" maxlength="600" placeholder="مثلاً: الكويز من 5 درجات ويشمل المحاضرة الثالثة"></textarea>
+        <fieldset class="admin-due">
+          <legend>الموعد <small>(اختياري، يظهر بالمواعيد القادمة مع عدّاد)</small></legend>
+          <div class="admin-row"><label for="f-date" class="visually-hidden">التاريخ</label><input type="date" id="f-date"><label for="f-time" class="visually-hidden">الوقت</label><input type="time" id="f-time" value="09:00"></div>
+        </fieldset>
+        <label for="f-link">يفتح عند الضغط <small>(اختياري)</small></label>
+        <select id="f-link"></select>
+        <label class="check"><input type="checkbox" id="f-push" checked> <span>أرسل إشعار للأجهزة المشتركة</span></label>
+        <div class="admin-preview" aria-hidden="true"><span class="push-icon" id="pv-icon"></span><span><b id="pv-title">العنوان</b><small id="pv-body">التفاصيل</small></span></div>
+        <button type="submit" class="btn btn-primary" id="publish-btn">انشر</button>
+        <p class="admin-msg" id="publish-msg" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>الإعلانات المنشورة من هنا</h2>
+      <div id="list" class="notice-list"></div>
+      <button type="button" class="btn btn-ghost btn-sm" id="logout">تسجيل خروج</button>
+    </section>
+  </div>
+</main>
+<script src="assets/icons.js?v=090"></script>
+<script src="library.js?v=090"></script>
+<script src="assets/admin.js?v=090"></script>
+</body>
+</html>

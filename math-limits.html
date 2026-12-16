@@ -1,7 +1,44 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>النهايات | مراجعة المحاضرة الثالثة</title><style>body{margin:auto;max-width:850px;padding:18px;background:#f6f4ee;color:#202d2b;font:17px/1.85 Tahoma,Arial,sans-serif}section{background:#fffdf8;padding:18px;border:1px solid #c8d5ce;border-radius:12px;margin:16px 0}h1,h2{line-height:1.4}a{color:#166c54}.eq{direction:ltr;text-align:left;overflow:auto;font-family:monospace;background:#e9eee9;padding:10px;border-radius:7px}summary{cursor:pointer;color:#166c54}small{color:#596963}</style></head><body><a href="./">↩ المكتبة</a><h1>المحاضرة الثالثة: النهايات (Limits)</h1><p>رياضيات المرحلة الأولى · MSc. Abrar Ali · جامعة وارث الأنبياء · الأصل 18 صفحة.</p><p><small>مراجعة عربية مبنية على المحاضرة وليست نسخة مطابقة من ملف PDF الأصلي. أرقام الصفحات تشير إلى الملف الأصلي.</small></p><a href="reader.html?file=17.pdf">قارئ الملف الأصلي (عند توفره في المستودع)</a>
-<section><h2>أهمية النهايات — ص 3–4</h2><p>تمثل النهايات أساس التفاضل والتكامل، وتساعد في فهم سلوك الدوال وتحليل كفاءة الخوارزميات واستهلاك الزمن والذاكرة، والتعقيد الحسابي Big O، وتقارب الخوارزميات وتقليل الأخطاء في الذكاء الاصطناعي والتعلم الآلي.</p></section>
-<section><h2>تعريف النهاية — ص 5–6</h2><p>تكون نهاية f(x) عند اقتراب x من a مساوية لـ L عندما يمكن جعل قيم الدالة قريبة من L بقدر ما نريد باختيار x قريباً من a دون اشتراط أن يكون x=a.</p><div class="eq">lim (x → a) f(x) = L<br>∀ ε &gt; 0, ∃ δ &gt; 0: 0 &lt; |x − a| &lt; δ ⇒ |f(x) − L| &lt; ε</div><p>توجد النهاية الثنائية عندما تتساوى النهايتان اليمنى واليسرى. مثال ص 6: f(x)=x+1 عند x→2، النهاية 3.</p></section>
-<section><h2>حالات عدم وجود نهاية منتهية — ص 7–8</h2><p>الانقطاع القفزي (Jump discontinuity): تختلف نهاية اليمين واليسار. في المثال عند x=2، النهاية اليسرى 1 واليمنى 3، لذلك DNE. السلوك اللانهائي (Infinite behavior): مثال 1/x² عند x→0 يتجه نحو +∞. التذبذب (Oscillation): مثال sin(1/x) عند x→0 يتذبذب بين −1 و1 دون الاقتراب من قيمة واحدة.</p></section>
-<section><h2>قوانين النهايات — ص 9–10</h2><p>عندما توجد النهايات المناسبة: قانون الثابت، الهوية، الجمع والطرح، الضرب بثابت، حاصل الضرب، القسمة بشرط أن نهاية المقام لا تساوي صفراً، القوى، الجذور عندما تكون معرفة، والتعويض المباشر في كثيرات الحدود والدوال النسبية ذات المقام غير الصفري.</p><div class="eq">lim c = c<br>lim x = a<br>lim(f ± g) = lim f ± lim g<br>lim(cf) = c lim f<br>lim(fg) = lim f · lim g<br>lim(f/g) = lim f / lim g, lim g ≠ 0<br>lim(fⁿ) = (lim f)ⁿ<br>lim P(x) = P(a)<br>lim P(x)/Q(x) = P(a)/Q(a), Q(a) ≠ 0</div></section>
-<section><h2>أمثلة المحاضرة — ص 11–16</h2><details><summary>1. الدالة الخطية عند x→4</summary><div class="eq">lim (3x − 5) = 3(4) − 5 = 7</div></details><details><summary>2. الانقطاع القفزي عند x→3</summary><div class="eq">f(x) = x+1 (x&lt;3), x+4 (x≥3)<br>Left = 4, Right = 7 → DNE</div></details><details><summary>3. القسمة عند x→2</summary><div class="eq">(3(2)+2)/(2+2) = 8/4 = 2</div></details><details><summary>4. القوة عند x→3</summary><div class="eq">(3+1)² = 16</div></details><details><summary>5. الجذر عند x→4</summary><div class="eq">√(2(4)+1) = √9 = 3</div></details><details><summary>6. الدالة النسبية عند x→3</summary><div class="eq">(3²+2(3)−3)/(3²−5) = 12/4 = 3</div></details><details><summary>7. تطبيق قانون الجمع والضرب بثابت عند x→−3</summary><div class="eq">4(−3)+2 = −10</div></details><details><summary>8. تطبيق قوانين النهايات عند x→2</summary><div class="eq">(2(2²)−3(2)+1)/(2³+4) = 3/12 = 1/4</div></details></section>
-<section><h2>الواجب — ص 17</h2><p>المسائل الواردة في المحاضرة، دون تغيير:</p><div class="eq">1. lim (x→2) (√(x+2)−2)/(x−2)<br>2. lim (x→2) √(x+4)<br>3. lim (x→1) (x³−1)/(x−1)<br>4. lim (x→6) (2x−1)√(x+4), indicate each limit law<br>5. lim (x→−2) (3x³−2x+7)</div></section><footer>إعداد وتطوير المنصة: عباس الموسوي · @WM3H</footer></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>النهايات (Limits) | مراجعة المحاضرة الثالثة | Cyber Academy</title>
+<meta name="description" content="مراجعة عربية لمحاضرة النهايات (Limits) في رياضيات المرحلة الأولى: التعريف، القوانين، الأمثلة، والواجب.">
+<meta name="theme-color" content="#f5f3ec">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/theme-init.js?v=090"></script>
+<link rel="stylesheet" href="assets/site.css?v=090">
+</head>
+<body data-page="review">
+<div class="app">
+<div class="main">
+<main id="content" class="content content-narrow" tabindex="-1">
+<nav class="breadcrumbs" aria-label="مسار التنقل"><a href="./">الرئيسية</a> › <a href="./?subject=math">الرياضيات</a> › <a href="./?lecture=m3">المحاضرة 3</a> › <span aria-current="page">المراجعة</span></nav>
+<header class="lecture-head" data-subject="math">
+<div class="meta"><span class="badge">الرياضيات</span><span class="badge">المحاضرة 3</span><span class="badge badge-warn">مراجعة</span></div>
+<h1 tabindex="-1">المحاضرة الثالثة: النهايات (Limits)</h1>
+<p class="muted" style="margin:0">رياضيات المرحلة الأولى · MSc. Abrar Ali · جامعة وارث الأنبياء · الأصل 18 صفحة.</p>
+<div class="callout"><p>مراجعة عربية مبنية على المحاضرة وليست نسخة مطابقة من ملف PDF الأصلي. أرقام الصفحات تشير إلى الملف الأصلي.</p></div>
+<div class="lecture-actions"><a class="btn btn-soft" href="./?lecture=m3">صفحة المحاضرة والسؤال التدريبي</a><a class="btn" href="study.html?lecture=m3">تمارين المحاضرة</a><button type="button" class="btn btn-ghost" id="print">طباعة المراجعة</button></div>
+</header>
+<div class="stack">
+<section class="card"><h2>أهمية النهايات — ص 3–4</h2><p>تمثل النهايات أساس التفاضل والتكامل، وتساعد في فهم سلوك الدوال وتحليل كفاءة الخوارزميات واستهلاك الزمن والذاكرة، والتعقيد الحسابي Big O، وتقارب الخوارزميات وتقليل الأخطاء في الذكاء الاصطناعي والتعلم الآلي.</p></section>
+<section class="card"><h2>تعريف النهاية — ص 5–6</h2><p>تكون نهاية f(x) عند اقتراب x من a مساوية لـ L عندما يمكن جعل قيم الدالة قريبة من L بقدر ما نريد باختيار x قريباً من a دون اشتراط أن يكون x=a.</p><div class="eq">lim (x → a) f(x) = L<br>∀ ε &gt; 0, ∃ δ &gt; 0: 0 &lt; |x − a| &lt; δ ⇒ |f(x) − L| &lt; ε</div><p>توجد النهاية الثنائية عندما تتساوى النهايتان اليمنى واليسرى. مثال ص 6: f(x)=x+1 عند x→2، النهاية 3.</p></section>
+<section class="card"><h2>حالات عدم وجود نهاية منتهية — ص 7–8</h2><p>الانقطاع القفزي (Jump discontinuity): تختلف نهاية اليمين واليسار. في المثال عند x=2، النهاية اليسرى 1 واليمنى 3، لذلك DNE. السلوك اللانهائي (Infinite behavior): مثال 1/x² عند x→0 يتجه نحو +∞. التذبذب (Oscillation): مثال sin(1/x) عند x→0 يتذبذب بين −1 و1 دون الاقتراب من قيمة واحدة.</p></section>
+<section class="card"><h2>قوانين النهايات — ص 9–10</h2><p>عندما توجد النهايات المناسبة: قانون الثابت، الهوية، الجمع والطرح، الضرب بثابت، حاصل الضرب، القسمة بشرط أن نهاية المقام لا تساوي صفراً، القوى، الجذور عندما تكون معرفة، والتعويض المباشر في كثيرات الحدود والدوال النسبية ذات المقام غير الصفري.</p><div class="eq">lim c = c<br>lim x = a<br>lim(f ± g) = lim f ± lim g<br>lim(cf) = c lim f<br>lim(fg) = lim f · lim g<br>lim(f/g) = lim f / lim g, lim g ≠ 0<br>lim(fⁿ) = (lim f)ⁿ<br>lim P(x) = P(a)<br>lim P(x)/Q(x) = P(a)/Q(a), Q(a) ≠ 0</div></section>
+<section class="card"><h2>أمثلة المحاضرة — ص 11–16</h2><details class="disclosure"><summary><span>1. الدالة الخطية عند x→4</span></summary><div class="disclosure-body"><div class="eq">lim (3x − 5) = 3(4) − 5 = 7</div></div></details><details class="disclosure"><summary><span>2. الانقطاع القفزي عند x→3</span></summary><div class="disclosure-body"><div class="eq">f(x) = x+1 (x&lt;3), x+4 (x≥3)<br>Left = 4, Right = 7 → DNE</div></div></details><details class="disclosure"><summary><span>3. القسمة عند x→2</span></summary><div class="disclosure-body"><div class="eq">(3(2)+2)/(2+2) = 8/4 = 2</div></div></details><details class="disclosure"><summary><span>4. القوة عند x→3</span></summary><div class="disclosure-body"><div class="eq">(3+1)² = 16</div></div></details><details class="disclosure"><summary><span>5. الجذر عند x→4</span></summary><div class="disclosure-body"><div class="eq">√(2(4)+1) = √9 = 3</div></div></details><details class="disclosure"><summary><span>6. الدالة النسبية عند x→3</span></summary><div class="disclosure-body"><div class="eq">(3²+2(3)−3)/(3²−5) = 12/4 = 3</div></div></details><details class="disclosure"><summary><span>7. تطبيق قانون الجمع والضرب بثابت عند x→−3</span></summary><div class="disclosure-body"><div class="eq">4(−3)+2 = −10</div></div></details><details class="disclosure"><summary><span>8. تطبيق قوانين النهايات عند x→2</span></summary><div class="disclosure-body"><div class="eq">(2(2²)−3(2)+1)/(2³+4) = 3/12 = 1/4</div></div></details></section>
+<section class="card"><h2>الواجب — ص 17</h2><p>المسائل الواردة في المحاضرة، دون تغيير:</p><div class="eq">1. lim (x→2) (√(x+2)−2)/(x−2)<br>2. lim (x→2) √(x+4)<br>3. lim (x→1) (x³−1)/(x−1)<br>4. lim (x→6) (2x−1)√(x+4), indicate each limit law<br>5. lim (x→−2) (3x³−2x+7)</div></section>
+</div>
+</main>
+</div>
+</div>
+<script src="assets/icons.js?v=090"></script>
+<script src="library.js?v=090"></script>
+<script src="assets/site.js?v=090"></script>
+<script src="assets/review.js?v=090"></script>
+</body>
+</html>

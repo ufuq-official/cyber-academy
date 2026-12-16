@@ -1,38 +1,95 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مركز الدراسة | Cyber Academy</title><style>
-:root{--bg:#f6f4ee;--panel:#fffdf8;--ink:#202d2b;--muted:#596963;--accent:#166c54;--border:#66887844}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Thmanyah Sans",Tahoma,Arial,sans-serif}header,main,footer{max-width:1000px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}h1{font-size:clamp(32px,6vw,60px);line-height:1.3}h2{margin-top:0}a{color:var(--accent)}.panel{padding:22px;border:1px solid var(--border);background:var(--panel);border-radius:12px;margin:16px 0}nav,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button,select,input,textarea{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px}button{cursor:pointer}button:hover,button:focus-visible{border-color:var(--accent)}button.primary{background:var(--accent);color:white}button:disabled{opacity:.5;cursor:default}label{display:block;margin:12px 0}textarea,input[type=number],select{width:100%}small,.muted{color:var(--muted)}.choice{display:block;width:100%;text-align:right;margin:8px 0}.ok{border:2px solid #178a61}.bad{border:2px solid #ba4545}.flip{display:block;width:100%;min-height:180px;font-size:22px;text-align:center}progress{width:100%;accent-color:var(--accent)}[hidden]{display:none!important}body.dark{--bg:#111f20;--panel:#1b2e2c;--ink:#f0f5ed;--muted:#a6b9af;--accent:#81d6b2;--border:#66887877}body.dark button.primary{color:#112420}footer{border-top:1px solid var(--border)}@media(max-width:500px){main,header,footer{padding:14px}.panel{padding:15px}}</style><link rel="stylesheet" href="academy-ui.css"></head><body data-page="study">
-<header><div><a href="./" style="color:var(--accent);text-decoration:none;font-weight:bold">◈ CYBER ACADEMY</a><br><small>مبادرة طلابية غير رسمية · المرحلة الأولى</small></div>
-<button id="ca-menu-open" class="ca-menu-open" type="button" aria-label="فتح القائمة" aria-haspopup="dialog" aria-expanded="false" aria-controls="ca-menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></header>
-<dialog id="ca-menu" class="ca-menu" aria-labelledby="ca-menu-title">
-<div class="ca-menu-top"><strong id="ca-menu-title">القائمة</strong><button type="button" id="ca-menu-close" class="ca-menu-close" autofocus>إغلاق</button></div>
-<nav aria-label="أقسام الموقع"><a href="./">الرئيسية</a><a href="./?view=all">كل المحاضرات</a><a href="study.html?v=060" aria-current="page">مركز الدراسة</a><a href="./?view=tools">مختبر الأدوات</a>
-<a href="https://www.instagram.com/wm3h/" target="_blank" rel="noopener noreferrer">تواصل معنا ↗</a></nav>
-<details><summary>الإعدادات والمظهر</summary>
-<div class="ca-setting"><label for="ca-theme">المظهر</label><select id="ca-theme"><option value="dark">داكن</option><option value="light">فاتح</option><option value="system">مثل الجهاز</option></select></div>
-<div class="ca-setting"><label for="ca-accent">لون الواجهة</label><select id="ca-accent"><option value="default">اللون الأصلي</option><option value="violet">بنفسجي</option><option value="amber">ذهبي</option></select></div>
-<div class="ca-setting"><label for="ca-font">حجم الخط</label><select id="ca-font"><option value="90">صغير</option><option value="100">اعتيادي</option><option value="115">كبير</option><option value="130">كبير جداً</option></select></div>
-<small>التفضيلات تنحفظ على هذا الجهاز.</small></details></dialog><main><small>2026 / 2027 · أدوات الدراسة</small><h1>مركز الدراسة والمراجعة</h1><p class="muted">اختبر معرفتك، راجع المصطلحات، واحفظ ملاحظاتك على جهازك. الأسئلة الحالية للتدريب وليست أسئلة رسمية.</p><nav id="tabs"><button data-tab="quiz" class="primary">تمارين المحاضرات</button><button data-tab="flash">بطاقات المراجعة</button><button data-tab="notes">دفتر الطالب</button><button data-tab="grades">حاسبة الدرجات</button><button data-tab="dash">تقدمي</button></nav>
-<section class="panel" id="quiz"><h2>تمارين حسب المحاضرة</h2><p class="ca-training-note">هذه أسئلة تدريبية من المحتوى الدراسي، وليست تحديداً رسمياً لما سيأتي في الامتحان.</p><label>المادة<select id="subject"></select></label><label>المحاضرة<select id="quiz-lecture"></select></label><div class="row"><button id="start" class="primary">ابدأ التدريب</button><button id="retry" hidden>راجع الأخطاء</button></div><p id="qstatus" aria-live="polite"></p><div id="qarea"></div></section>
-<section class="panel" id="flash" hidden><h2>بطاقات المراجعة</h2><label>المادة<select id="fsubject"></select></label><p id="fcount"></p><button id="flip" class="flip"></button><div class="row" style="margin-top:12px"><button id="prev">السابق</button><button id="next">التالي</button><button id="known">حفظتها ✓</button></div><p class="muted" id="fstatus"></p></section>
-<section class="panel" id="notes" hidden><h2>دفتر الطالب</h2><p class="muted">ملاحظات ومفضلة محلية لكل محاضرة. لا تضع بيانات حساسة هنا.</p><label>المحاضرة<select id="lecture"></select></label><label><input type="checkbox" id="favorite"> إضافة إلى المفضلة</label><label>ملاحظاتي<textarea id="note" rows="8" placeholder="اكتب ملاحظاتك هنا..."></textarea></label><div class="row"><button id="save" class="primary">حفظ الملاحظات</button><button id="export">تصدير نسخة JSON</button></div><p id="nstatus" aria-live="polite"></p><h3>المفضلة</h3><div id="favorites"></div></section>
-<section class="panel" id="grades" hidden><h2>حاسبة الدرجة</h2><p class="muted">أدخل درجاتك الفعلية والحد الأعلى لكل جزء. النتيجة حسابية وليست قرار نجاح رسمي.</p><label>درجة السعي<input type="number" id="earned" min="0" value="35" step="any"></label><label>السعي من<input type="number" id="maxearned" min="1" value="50" step="any"></label><label>درجة النهائي<input type="number" id="final" min="0" value="40" step="any"></label><label>النهائي من<input type="number" id="maxfinal" min="1" value="50" step="any"></label><h2 id="total" aria-live="polite"></h2></section>
-<section class="panel" id="dash" hidden><h2>لوحة التقدم</h2><div id="stats"></div><p class="muted">البيانات محفوظة في هذا المتصفح فقط. لا تتزامن بين الأجهزة.</p></section>
-</main><footer><b>إعداد وتطوير المنصة: عباس الموسوي</b> · <a href="https://www.instagram.com/wm3h/" target="_blank" rel="noopener noreferrer">@WM3H</a><p class="muted">مبادرة طلابية مستقلة · v0.6</p></footer><script src="lessons.js?v=040"></script><script src="library.js?v=050"></script><script src="practice.js?v=060"></script><script>
-'use strict';const $=id=>document.getElementById(id),read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};let notes=read('caNotes',{}),fav=read('caFav',[]),history=read('caHistory',[]),known=read('caKnown',[]);if(!notes||typeof notes!=='object'||Array.isArray(notes))notes={};if(!Array.isArray(fav))fav=[];if(!Array.isArray(history))history=[];if(!Array.isArray(known))known=[];
-function opt(el,value,label){let o=new Option(label,value);el.add(o)}for(const id of ['subject','fsubject']){opt($(id),'all','كل المواد');subjects.forEach(s=>opt($(id),s[0],s[2]))}library.forEach(x=>opt($('lecture'),x[0],x[2]));
-function tab(id){for(const s of ['quiz','flash','notes','grades','dash'])$(s).hidden=s!==id;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('primary',b.dataset.tab===id));if(id==='dash')stats()}$('tabs').onclick=e=>{const id=e.target.dataset.tab;if(id)tab(id)};
-let pool=[],index=0,score=0,mistakes=[],locked=false;const select=(id)=>lessons.filter(l=>$(id).value==='all'||l.subject===$(id).value);function begin(items){pool=items.slice();for(let i=pool.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}index=score=0;mistakes=[];locked=false;$('retry').hidden=true;question()}function question(){const area=$('qarea');area.replaceChildren();if(!pool.length){$('qstatus').textContent='لا توجد أسئلة لهذه المادة';return}if(index===pool.length){$('qstatus').textContent='النتيجة: '+score+' / '+pool.length;history.push({score,total:pool.length,date:new Date().toISOString()});write('caHistory',history);$('retry').hidden=!mistakes.length;return}locked=false;let l=pool[index];$('qstatus').textContent='السؤال '+(index+1)+' من '+pool.length;let p=document.createElement('h3');p.textContent=l.question;area.append(p);let feedback=document.createElement('p');feedback.setAttribute('aria-live','polite');let choices=l.options.map((label,i)=>({label,i}));for(let i=choices.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]]}choices.forEach(o=>{let b=document.createElement('button');b.className='choice';b.textContent=o.label;b.onclick=()=>{if(locked)return;locked=true;const correct=o.i===l.answer;if(correct)score++;else mistakes.push(l);b.classList.add(correct?'ok':'bad');feedback.textContent=(correct?'إجابة صحيحة. ':'إجابة خاطئة. ')+l.explanation;area.querySelectorAll('.choice').forEach(z=>z.disabled=true);next.disabled=false};area.append(b)});let next=document.createElement('button');next.textContent='التالي';next.disabled=true;next.className='primary';next.onclick=()=>{index++;question()};area.append(feedback,next)}
-function quizLectures(){
-  const list=$('quiz-lecture');list.replaceChildren();
-  opt(list,'all','كل محاضرات التحديد');
-  select('subject').forEach(l=>opt(list,l.id,l.title));
-}
-$('subject').onchange=quizLectures;
-const requestedLecture=lessons.find(l=>l.id===new URLSearchParams(location.search).get('lecture'));
-if(requestedLecture)$('subject').value=requestedLecture.subject;
-quizLectures();
-if(requestedLecture)$('quiz-lecture').value=requestedLecture.id;
-$('start').onclick=()=>begin(select('subject').filter(l=>$('quiz-lecture').value==='all'||l.id===$('quiz-lecture').value).flatMap(l=>[l,...(caPractice[l.id]||[])]));$('retry').onclick=()=>begin(mistakes);
-let cards=[],fi=0,flipped=false;function loadFlash(){cards=select('fsubject').flatMap(l=>l.points.map((p,i)=>({id:l.id+'-'+i,front:l.title+' — نقطة '+(i+1),back:p})));fi=0;flipped=false;displayFlash()}function displayFlash(){let c=cards[fi];$('fcount').textContent=c?(fi+1)+' / '+cards.length:'لا توجد بطاقات';$('flip').textContent=c?(flipped?c.back:c.front+' — اضغط لعرض النقطة'):'—';$('fstatus').textContent=c&&known.includes(c.id)?'✓ تمت مراجعة البطاقة':'بطاقة مراجعة للمحتوى الحالي';$('known').disabled=!c||known.includes(c.id)}$('flip').onclick=()=>{flipped=!flipped;displayFlash()};function move(n){if(cards.length)fi=(fi+n+cards.length)%cards.length;flipped=false;displayFlash()}$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('known').onclick=()=>{if(cards[fi]&&!known.includes(cards[fi].id)){known.push(cards[fi].id);write('caKnown',known);displayFlash()}};$('fsubject').onchange=loadFlash;loadFlash();
-function showNotes(){let id=$('lecture').value;$('note').value=notes[id]||'';$('favorite').checked=fav.includes(id);$('nstatus').textContent='';listFav()}function listFav(){let p=$('favorites');p.replaceChildren();library.filter(x=>fav.includes(x[0])).forEach(x=>{let b=document.createElement('button');b.textContent=x[2];b.onclick=()=>{$('lecture').value=x[0];showNotes()};p.append(b,document.createTextNode(' '))});if(!p.children.length)p.textContent='لا توجد محاضرات مفضلة بعد.'}$('lecture').onchange=showNotes;$('save').onclick=()=>{let id=$('lecture').value;notes[id]=$('note').value;fav=fav.filter(x=>x!==id);if($('favorite').checked)fav.push(id);let ok=write('caNotes',notes)&write('caFav',fav);$('nstatus').textContent=ok?'تم الحفظ على هذا الجهاز.':'تعذر الحفظ الدائم؛ صدّر نسخة الآن.';listFav()};$('export').onclick=()=>{let blob=new Blob([JSON.stringify({notes,favorites:fav,history,known},null,2)],{type:'application/json'});let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='cyber-academy-study.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};showNotes();
-function grade(){let ids=['earned','maxearned','final','maxfinal'],v=ids.map(id=>$(id).valueAsNumber),[a,b,c,d]=v;$('total').textContent=v.every(Number.isFinite)&&b>0&&d>0&&a>=0&&a<=b&&c>=0&&c<=d?'النتيجة: '+((a+c)/(b+d)*100).toFixed(2)+'%':'أدخل درجات صحيحة ضمن الحد الأعلى.'}['earned','maxearned','final','maxfinal'].forEach(id=>$(id).oninput=grade);grade();function stats(){let done=read('cyberDone',[]);if(!Array.isArray(done))done=[];let p=$('stats');p.replaceChildren();subjects.forEach(s=>{let ls=library.filter(l=>l[1]===s[0]),n=ls.filter(l=>done.includes(l[0])).length;let label=document.createElement('p');label.textContent=s[2]+' — '+n+' / '+ls.length;let bar=document.createElement('progress');bar.max=ls.length;bar.value=n;p.append(label,bar)});let h=document.createElement('p');let sum=history.reduce((a,x)=>a+Number(x.score||0),0),total=history.reduce((a,x)=>a+Number(x.total||0),0);h.textContent='الاختبارات المكتملة: '+history.length+' · دقة الإجابات: '+(total?Math.round(sum/total*100)+'%':'—')+' · البطاقات المراجعة: '+known.length;p.append(h)}
-</script><script src="academy-ui.js"></script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مركز الدراسة | Cyber Academy</title>
+<meta name="description" content="تمارين المحاضرات، بطاقات المراجعة، دفتر الملاحظات، حاسبة الدرجات، ولوحة التقدم لطلبة المرحلة الأولى.">
+<meta name="theme-color" content="#f5f3ec">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/theme-init.js?v=090"></script>
+<link rel="stylesheet" href="assets/site.css?v=090">
+</head>
+<body data-page="study">
+<div class="app">
+<div class="main">
+<main id="content" class="content content-narrow" tabindex="-1">
+  <nav class="breadcrumbs" aria-label="مسار التنقل"><a href="./">الرئيسية</a><span id="crumb-sep"></span><span aria-current="page">مركز الدراسة</span></nav>
+  <div class="hero"><div><div class="eyebrow"><bdi dir="ltr">2026 – 2027</bdi> · أدوات الدراسة</div><h1 tabindex="-1">مركز الدراسة والمراجعة</h1><p class="lead">اختبر فهمك، راجع النقاط المهمة، واحفظ ملاحظاتك على جهازك. الأسئلة للتدريب وليست أسئلة امتحان رسمية.</p></div></div>
+
+  <div class="tabs" role="tablist" aria-label="أقسام مركز الدراسة">
+    <button type="button" class="tab" role="tab" id="tab-quiz" aria-controls="quiz" data-tab="quiz" data-icon="list-checks">التمارين</button>
+    <button type="button" class="tab" role="tab" id="tab-flash" aria-controls="flash" data-tab="flash" data-icon="layers">بطاقات المراجعة</button>
+    <button type="button" class="tab" role="tab" id="tab-notes" aria-controls="notes" data-tab="notes" data-icon="notebook-pen">دفتر الملاحظات</button>
+    <button type="button" class="tab" role="tab" id="tab-grades" aria-controls="grades" data-tab="grades" data-icon="calculator">حاسبة الدرجات</button>
+    <button type="button" class="tab" role="tab" id="tab-dash" aria-controls="dash" data-tab="dash" data-icon="chart-no-axes-column">تقدمي</button>
+  </div>
+
+  <section class="card" id="quiz" role="tabpanel" aria-labelledby="tab-quiz">
+    <h2>تمارين حسب المحاضرة</h2>
+    <div class="callout" style="margin-bottom:14px"><span data-icon="lightbulb"></span><p>هذه أسئلة تدريبية من المحتوى الدراسي، وليست تحديداً رسمياً لما سيأتي في الامتحان.</p></div>
+    <div class="grid-2" style="gap:0 14px">
+      <label class="field"><span>المادة</span><select id="subject"></select></label>
+      <label class="field"><span>المحاضرة</span><select id="quiz-lecture"></select></label>
+    </div>
+    <div class="btn-row"><button type="button" id="start" class="btn btn-primary">ابدأ التدريب</button><button type="button" id="retry" class="btn" hidden>أعد الأسئلة الخاطئة</button></div>
+    <div id="qarea" style="margin-top:18px"></div>
+  </section>
+
+  <section class="card" id="flash" role="tabpanel" aria-labelledby="tab-flash" hidden>
+    <h2>بطاقات المراجعة</h2>
+    <p class="muted">البطاقات مأخوذة من نقاط ملخصات المحاضرات. اضغط البطاقة لقلبها، واستخدم الأسهم أو المسطرة في لوحة المفاتيح.</p>
+    <label class="field"><span>المادة</span><select id="fsubject"></select></label>
+    <div class="quiz-progress"><span id="fcount"></span><div class="progress"><span id="fbar" style="width:0"></span></div></div>
+    <button type="button" id="flip" class="flashcard" aria-live="polite"><span class="inner"><span class="face front" id="ffront"></span><span class="face back" id="fback"></span></span></button>
+    <div class="btn-row" style="margin-top:14px;justify-content:space-between">
+      <button type="button" class="btn" id="prev"><span data-icon="chevron-right"></span>السابقة</button>
+      <button type="button" class="btn btn-soft" id="known"><span data-icon="check"></span>حفظتها</button>
+      <button type="button" class="btn" id="next">التالية<span data-icon="chevron-left"></span></button>
+    </div>
+    <p class="muted" id="fstatus" style="margin-top:10px"></p>
+  </section>
+
+  <section class="card" id="notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+    <h2>دفتر الملاحظات</h2>
+    <p class="muted">ملاحظات ومفضلة لكل محاضرة، محفوظة على هذا الجهاز فقط. لا تكتب هنا بيانات حساسة.</p>
+    <label class="field"><span>المحاضرة</span><select id="lecture"></select></label>
+    <label class="check"><input type="checkbox" id="favorite"> إضافة المحاضرة إلى المفضلة</label>
+    <label class="field"><span>ملاحظاتي</span><textarea id="note" rows="8" placeholder="اكتب ملاحظاتك هنا…"></textarea></label>
+    <div class="btn-row"><button type="button" id="save" class="btn btn-primary">حفظ</button><button type="button" id="export" class="btn"><span data-icon="download"></span>تصدير نسخة احتياطية</button><button type="button" id="import" class="btn"><span data-icon="clipboard-list"></span>استيراد نسخة</button><input type="file" id="import-file" accept="application/json,.json" hidden></div>
+    <p id="nstatus" class="muted" aria-live="polite" style="margin-top:8px"></p>
+    <h3 style="margin-top:18px">المفضلة</h3>
+    <div id="favorites" class="btn-row"></div>
+  </section>
+
+  <section class="card" id="grades" role="tabpanel" aria-labelledby="tab-grades" hidden>
+    <h2>حاسبة الدرجة</h2>
+    <p class="muted">أدخل درجاتك الفعلية والحد الأعلى لكل جزء. النتيجة حسابية فقط وليست قرار نجاح رسمياً.</p>
+    <div class="grid-2" style="gap:0 14px">
+      <label class="field"><span>درجة السعي</span><input type="number" id="earned" min="0" value="35" step="any" inputmode="decimal"></label>
+      <label class="field"><span>السعي من</span><input type="number" id="maxearned" min="1" value="50" step="any" inputmode="decimal"></label>
+      <label class="field"><span>درجة النهائي</span><input type="number" id="final" min="0" value="40" step="any" inputmode="decimal"></label>
+      <label class="field"><span>النهائي من</span><input type="number" id="maxfinal" min="1" value="50" step="any" inputmode="decimal"></label>
+    </div>
+    <div class="score" aria-live="polite"><b id="total"></b><span id="needed" class="muted"></span></div>
+  </section>
+
+  <section class="card" id="dash" role="tabpanel" aria-labelledby="tab-dash" hidden>
+    <h2>لوحة التقدم</h2>
+    <div id="stats" class="stack"></div>
+    <p class="muted" style="margin-top:14px">البيانات محفوظة في هذا المتصفح فقط ولا تتزامن بين الأجهزة. لنقلها استخدم «تصدير نسخة احتياطية» من دفتر الملاحظات.</p>
+  </section>
+</main>
+</div>
+</div>
+<script src="assets/icons.js?v=090"></script>
+<script src="library.js?v=090"></script>
+<script src="lessons.js?v=090"></script>
+<script src="practice.js?v=090"></script>
+<script src="assets/site.js?v=090"></script>
+<script src="assets/study.js?v=090"></script>
+</body>
+</html>

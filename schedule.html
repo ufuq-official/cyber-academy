@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الجدول الأسبوعي | Cyber Academy</title>
+<meta name="description" content="الجدول الأسبوعي لمحاضرات المرحلة الأولى في قسم الأمن السيبراني: الأوقات، القاعات، والأساتذة، مع المحاضرة الحالية والتالية.">
+<meta name="theme-color" content="#f5f3ec">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/theme-init.js?v=090"></script>
+<link rel="stylesheet" href="assets/site.css?v=090">
+</head>
+<body data-page="schedule">
+<div class="app">
+<div class="main">
+<main id="content" class="content" tabindex="-1">
+  <nav class="breadcrumbs" aria-label="مسار التنقل"><a href="./">الرئيسية</a><span id="crumb-sep"></span><span aria-current="page">الجدول الأسبوعي</span></nav>
+  <div class="hero"><div><div class="eyebrow" id="term"></div><h1 tabindex="-1" id="title">الجدول الأسبوعي</h1><p class="lead" id="campus"></p></div></div>
+  <section id="now" class="now-next" aria-live="polite"></section>
+  <section class="section day-tabs-wrap" aria-label="محاضرات حسب اليوم">
+    <div class="tabs" role="tablist" aria-label="أيام الأسبوع" id="day-tabs"></div>
+    <div id="day-panel" role="tabpanel" class="day-list"></div>
+  </section>
+  <section class="section week-wrap" aria-label="الجدول الأسبوعي الكامل">
+    <div class="week" id="week"></div>
+  </section>
+  <p class="muted" style="margin-top:16px"><small>المصدر: جدول المحاضرات الأسبوعي الرسمي للقسم. عند أي تغيير يُعتمد إعلان القسم. الأوقات بتوقيت بغداد.</small></p>
+  <div class="btn-row no-print"><button type="button" class="btn btn-ghost" id="print"></button></div>
+</main>
+</div>
+</div>
+<script src="assets/icons.js?v=090"></script>
+<script src="library.js?v=090"></script>
+<script src="schedule.js?v=090"></script>
+<script src="assets/site.js?v=090"></script>
+<script src="assets/schedule-page.js?v=090"></script>
+</body>
+</html>
