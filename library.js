@@ -5,6 +5,7 @@
  * - library: المحاضرات بالترتيب. file هو اسم ملف PDF داخل مجلد lectures/.
  *   ضع pdf:false لمحاضرة ملفها غير منشور (مراجعة فقط)، و review لرابط صفحة مراجعة مستقلة.
  *   lesson: معرّف الملخص في lessons.js إذا كان مختلفاً عن معرّف المحاضرة.
+ *   posted: تاريخ نشر المحاضرة في كروب المادة (YYYY-MM-DD). يرتّب «أحدث المحاضرات» ويُظهر شارة «جديدة» لثلاثة أيام.
  */
 const subjects=[
   {id:'security',code:'01',icon:'shield-check',name:'أمن البيانات',en:'Data Security Principles',teacher:'Dr Ahssan Ahmed'},
@@ -15,24 +16,24 @@ const subjects=[
 ];
 
 const library=[
-  {id:'s1',subject:'security',no:'المحاضرة 1',title:'مدخل إلى مبادئ أمن البيانات',source:'Data Security Principles — Lecture 1: Course Introduction and Overview',file:'01.pdf',pages:11},
-  {id:'s2',subject:'security',no:'المحاضرة 2',title:'مقدمة في مبادئ أمن البيانات',source:'Lecture 2 — Introduction to Data Security Principles',file:'02.pdf',pages:17},
+  {id:'s1',posted:'2026-12-12',subject:'security',no:'المحاضرة 1',title:'مدخل إلى مبادئ أمن البيانات',source:'Data Security Principles — Lecture 1: Course Introduction and Overview',file:'01.pdf',pages:11},
+  {id:'s2',posted:'2026-12-12',subject:'security',no:'المحاضرة 2',title:'مقدمة في مبادئ أمن البيانات',source:'Lecture 2 — Introduction to Data Security Principles',file:'02.pdf',pages:17},
   {id:'p1',subject:'cpp',no:'المحاضرة 2 · الأسبوع 1',title:'حل المشكلات',source:'IT104 · Lecture 2 · Week 1 — Problem Solving',file:'03.pdf',pages:37},
   {id:'p2',subject:'cpp',no:'المختبر 1',title:'المختبر الأول: أول برامج C++',source:'IT104 · Lab 1 — Your First C++ Programs',file:'04.pdf',pages:24},
-  {id:'p3',subject:'cpp',no:'المختبر 2',title:'المختبر الثاني: Flowgorithm',source:'IT104 · Lab 2 — Flowcharts with Flowgorithm',file:'05.pdf',pages:30},
-  {id:'p4',subject:'cpp',no:'المحاضرة 3 · الأسبوعان 2–3',title:'من الخوارزمية إلى C++',source:'IT104 · Lecture 3 · Weeks 2–3 — From Algorithm to C++',file:'06.pdf',pages:41},
-  {id:'p5',subject:'cpp',no:'المختبر 4',title:'المختبر الرابع: العوامل والتعابير',source:'IT104 · Lab 4 — Operators & Expressions',file:'18.pdf',pages:36},
-  {id:'l1',subject:'logic',no:'المحاضرة 1',title:'أنظمة الأعداد — المحاضرة الأولى',source:'Digital Logic · Lecture One — Numbers Systems',file:'07.pdf',pages:15},
+  {id:'p3',posted:'2026-12-10',subject:'cpp',no:'المختبر 2',title:'المختبر الثاني: Flowgorithm',source:'IT104 · Lab 2 — Flowcharts with Flowgorithm',file:'05.pdf',pages:30},
+  {id:'p4',posted:'2026-12-12',subject:'cpp',no:'المحاضرة 3 · الأسبوعان 2–3',title:'من الخوارزمية إلى C++',source:'IT104 · Lecture 3 · Weeks 2–3 — From Algorithm to C++',file:'06.pdf',pages:41},
+  {id:'p5',posted:'2026-12-15',subject:'cpp',no:'المختبر 4',title:'المختبر الرابع: العوامل والتعابير',source:'IT104 · Lab 4 — Operators & Expressions',file:'18.pdf',pages:36},
+  {id:'l1',posted:'2026-12-10',subject:'logic',no:'المحاضرة 1',title:'أنظمة الأعداد — المحاضرة الأولى',source:'Digital Logic · Lecture One — Numbers Systems',file:'07.pdf',pages:15},
   {id:'l1b',subject:'logic',no:'المحاضرة 1 · نظري',title:'أنظمة الأعداد — النظري',source:'Digital Logic · Lecture 1 (Theory) — Number System',file:'08.pdf',pages:21,lesson:'l1'},
-  {id:'l2',subject:'logic',no:'المحاضرة 2',title:'المتممات والأعداد الموقعة',source:'Digital Logic · Lecture Two — 1’s and 2’s Complements',file:'09.pdf',pages:22},
-  {id:'l3',subject:'logic',no:'المحاضرة 3',title:'الترميز الرقمي BCD و Gray',source:'Digital Logic · Lecture Three — Binary Coded Decimal (BCD)',file:'10.pdf',pages:13},
-  {id:'l4',subject:'logic',no:'المحاضرة 4',title:'البوابات المنطقية',source:'Digital Logic · Lecture Four — Logic Gates',file:'11.pdf',pages:25},
-  {id:'c1',subject:'computer',no:'الأسبوع 1',title:'مقدمة إلى الحاسوب',source:'Computer Organization — Week 1: Introduction to Computers',file:'12.pdf',pages:7},
-  {id:'c2',subject:'computer',no:'الأسبوع 2',title:'بنية الحاسوب',source:'Computer Organization — Week 2: Computer Structure',file:'13.pdf',pages:9},
-  {id:'c3',subject:'computer',no:'الأسبوع 3',title:'تمثيل البيانات',source:'Computer Organization — Week 3: Data Representation I',file:'14.pdf',pages:11},
-  {id:'m1',subject:'math',no:'المحاضرة 1',title:'الأعداد والمجموعات والدوال',source:'Calculus 1 · Lect. 1 — Numbers and Sets',file:'15.pdf',pages:22},
-  {id:'m2',subject:'math',no:'المحاضرة 2',title:'أنظمة الأعداد في الرياضيات',source:'Mathematics · Lecture 2 — Number Systems',file:'16.pdf',pages:25,teacher:'MSc. Abrar Ali'},
-  {id:'m3',subject:'math',no:'المحاضرة 3',title:'النهايات (Limits)',source:'Mathematics · Lecture 3 — Limits',file:'17.pdf',pages:18,teacher:'MSc. Abrar Ali',pdf:false,review:'math-limits.html'}
+  {id:'l2',posted:'2026-12-10',subject:'logic',no:'المحاضرة 2',title:'المتممات والأعداد الموقعة',source:'Digital Logic · Lecture Two — 1’s and 2’s Complements',file:'09.pdf',pages:22},
+  {id:'l3',posted:'2026-12-10',subject:'logic',no:'المحاضرة 3',title:'الترميز الرقمي BCD و Gray',source:'Digital Logic · Lecture Three — Binary Coded Decimal (BCD)',file:'10.pdf',pages:13},
+  {id:'l4',posted:'2026-12-10',subject:'logic',no:'المحاضرة 4',title:'البوابات المنطقية',source:'Digital Logic · Lecture Four — Logic Gates',file:'11.pdf',pages:25},
+  {id:'c1',posted:'2026-12-06',subject:'computer',no:'الأسبوع 1',title:'مقدمة إلى الحاسوب',source:'Computer Organization — Week 1: Introduction to Computers',file:'12.pdf',pages:7},
+  {id:'c2',posted:'2026-12-06',subject:'computer',no:'الأسبوع 2',title:'بنية الحاسوب',source:'Computer Organization — Week 2: Computer Structure',file:'13.pdf',pages:9},
+  {id:'c3',posted:'2026-12-08',subject:'computer',no:'الأسبوع 3',title:'تمثيل البيانات',source:'Computer Organization — Week 3: Data Representation I',file:'14.pdf',pages:11},
+  {id:'m1',posted:'2026-12-01',subject:'math',no:'المحاضرة 1',title:'الأعداد والمجموعات والدوال',source:'Calculus 1 · Lect. 1 — Numbers and Sets',file:'15.pdf',pages:22},
+  {id:'m2',posted:'2026-12-06',subject:'math',no:'المحاضرة 2',title:'أنظمة الأعداد في الرياضيات',source:'Mathematics · Lecture 2 — Number Systems',file:'16.pdf',pages:25,teacher:'MSc. Abrar Ali'},
+  {id:'m3',posted:'2026-12-14',subject:'math',no:'المحاضرة 3',title:'النهايات (Limits)',source:'Mathematics · Lecture 3 — Limits',file:'17.pdf',pages:18,teacher:'MSc. Abrar Ali',pdf:false,review:'math-limits.html'}
 ];
 
 const codeExamples={

@@ -31,10 +31,13 @@ function pct(n,t){return t?Math.round(100*n/t):0}
 function progressBar(n,t,label){return '<div class="progress" role="progressbar" aria-label="'+esc(label)+'" aria-valuemin="0" aria-valuemax="'+t+'" aria-valuenow="'+n+'" aria-valuetext="'+n+' من '+t+'"><span style="width:'+pct(n,t)+'%"></span></div>'}
 function crumbs(items){return '<nav class="breadcrumbs" aria-label="مسار التنقل">'+items.map((it,i)=>(i?icon('chevron-left'):'')+(it.href?'<a href="'+it.href+'">'+esc(it.label)+'</a>':'<span aria-current="page">'+esc(it.label)+'</span>')).join('')+'</nav>'}
 function searchBox(placeholder){return '<div class="searchbox" role="search">'+icon('search')+'<label for="search" class="visually-hidden">ابحث في المكتبة</label><input type="search" id="search" placeholder="'+esc(placeholder||'ابحث باسم المادة أو المحاضرة أو أي مصطلح…')+'" autocomplete="off" enterkeyhint="search"></div><p id="search-status" class="visually-hidden" role="status" aria-live="polite"></p>'}
+/* المحاضرة «جديدة» لثلاثة أيام من تاريخ نشرها في كروب المادة (posted في library.js). */
+function isNew(e){if(!e.posted)return false;const t=Date.parse(e.posted+'T00:00:00+03:00');return !isNaN(t)&&Date.now()-t<3*864e5}
 function row(e){
   const s=subjectMap.get(e.subject), isDone=done.has(e.id);
   const bits=[esc(e.no)];
   if(hasPdf(e))bits.push(e.pages+' صفحة');else bits.push('مراجعة فقط');
+  if(isNew(e))bits.push('<span class="badge badge-accent">'+icon('sparkles')+'جديدة</span>');
   return '<a class="lecture-row'+(isDone?' is-done':'')+'" href="./?lecture='+e.id+'" data-subject="'+e.subject+'">'+
     '<span class="num" aria-hidden="true">'+(isDone?icon('check'):numberIn(e))+'</span>'+
     '<span class="body"><span class="title">'+bidi(e.title)+'</span><span class="sub">'+bits.join(' · ')+(isDone?' · <span class="badge badge-ok">'+icon('check')+'تمت الدراسة</span>':'')+(offline.has(e.file)&&hasPdf(e)?' · <span class="badge">'+icon('download')+'محفوظة</span>':'')+'</span></span>'+
@@ -55,13 +58,15 @@ function homeView(){
   const le=last&&entries.find(e=>e.file===last.file&&hasPdf(e));
   const page=le&&Number.isSafeInteger(last.page)&&last.page>=1?last.page:null;
   const resume=page?'<a class="resume" href="'+readerLink(le,page)+'" style="text-decoration:none;color:inherit"><span class="ring">'+icon('history')+'</span><span class="body"><h2>أكمل من حيث توقفت</h2><p>'+bidi(le.title)+' · الصفحة '+page+'</p></span>'+icon('chevron-left','chev')+'</a>':'';
-  const latest=entries.slice(-3).reverse().map(row).join('');
+  const dated=entries.filter(e=>e.posted).sort((a,b)=>a.posted<b.posted?1:a.posted>b.posted?-1:0);
+  const latest=(dated.length>=3?dated.slice(0,3):entries.slice(-3).reverse()).map(row).join('');
   const today=todayCard();
   return {
     head:'<section class="hero"><div><div class="eyebrow"><bdi dir="ltr">2026 – 2027</bdi> · المرحلة الأولى</div><h1 tabindex="-1">مكتبة المحاضرات</h1><p class="lead">محاضرات المرحلة الأولى في مكان واحد: اقرأ الملف الأصلي، راجع الملخص، واختبر فهمك. كل تقدمك يُحفظ على جهازك.</p></div>'+
       '<div class="stats"><span class="stat">'+icon('layers')+'<b>'+subjects.length+'</b> مواد</span><span class="stat">'+icon('file-text')+'<b>'+total+'</b> محاضرة</span><span class="stat">'+icon('circle-check')+'أنجزت <b>'+n+'</b> من '+total+'</span></div></section>',
     search:true,
-    body:resume+today+
+    after:()=>window.CA.notices.fillHome(),
+    body:'<div id="home-push"></div>'+resume+'<div id="home-upcoming"></div>'+today+
       '<section class="section"><div class="section-head"><h2>المواد الدراسية</h2></div><div class="grid subject-grid">'+subjects.map(subjectCard).join('')+'</div></section>'+
       '<section class="section"><div class="section-head"><h2>أحدث المحاضرات</h2><a href="./?view=all">عرض الكل</a></div><div class="lecture-list">'+latest+'</div></section>'+
       '<section class="section"><div class="section-head"><h2>أدوات الدراسة</h2></div><div class="quick">'+
@@ -141,7 +146,7 @@ function lectureView(id){
   };
 }
 /* شرح المحاضرة: ملف notes/<id>.md يُعرض بعارض caNotes. إن لم يوجد يظهر الملخص القصير القديم. */
-const NOTES_V='081'; // يطابق V في sw.js
+const NOTES_V='090'; // يطابق V في sw.js
 const notesCache=new Map();
 function fetchNotes(id){
   if(!notesCache.has(id))notesCache.set(id,fetch('notes/'+encodeURIComponent(id)+'.md?v='+NOTES_V).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).catch(err=>{notesCache.delete(id);throw err}));
