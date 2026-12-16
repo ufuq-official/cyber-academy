@@ -2,18 +2,18 @@
  * Service Worker — يجعل الموقع يعمل دون إنترنت.
  * عند تعديل أي ملف في الموقع: غيّر VERSION هنا وغيّر ?v= في روابط الصفحات حتى يحصل الطلاب على النسخة الجديدة.
  */
-const VERSION='ca-0.8.0';
+const VERSION='ca-0.8.1';
 const SHELL_CACHE=VERSION+'-shell';
 const RUNTIME_CACHE=VERSION+'-runtime';
 const PDF_CACHE='ca-pdfs';
-const V='?v=080';
+const V='?v=081';
 const PAGES=['./','study.html','schedule.html','reader.html','math-limits.html'];
 const ASSETS=[
   'assets/site.css'+V,'assets/theme-init.js'+V,'assets/icons.js'+V,'assets/site.js'+V,'assets/home.js'+V,'assets/study.js'+V,'assets/reader.js'+V,'assets/review.js'+V,'assets/schedule-page.js'+V,
   'library.js'+V,'lessons.js'+V,'practice.js'+V,'schedule.js'+V,
   'assets/notes.js'+V,
   /* شروحات المحاضرات (notes/*.md) حتى تُقرأ دون إنترنت */
-  'notes/c1.md'+V,'notes/c2.md'+V,'notes/c3.md'+V,'notes/l1.md'+V,'notes/l1b.md'+V,'notes/l2.md'+V,'notes/l3.md'+V,'notes/l4.md'+V,'notes/m1.md'+V,'notes/m2.md'+V,'notes/m3.md'+V,'notes/p1.md'+V,'notes/p2.md'+V,'notes/p3.md'+V,'notes/p4.md'+V,'notes/s1.md'+V,'notes/s2.md'+V,
+  'notes/c1.md'+V,'notes/c2.md'+V,'notes/c3.md'+V,'notes/l1.md'+V,'notes/l1b.md'+V,'notes/l2.md'+V,'notes/l3.md'+V,'notes/l4.md'+V,'notes/m1.md'+V,'notes/m2.md'+V,'notes/m3.md'+V,'notes/p1.md'+V,'notes/p2.md'+V,'notes/p3.md'+V,'notes/p4.md'+V,'notes/p5.md'+V,'notes/s1.md'+V,'notes/s2.md'+V,
   'assets/fonts/plex-arabic-arabic-400.woff2','assets/fonts/plex-arabic-arabic-500.woff2','assets/fonts/plex-arabic-arabic-700.woff2',
   'assets/fonts/plex-arabic-latin-400.woff2','assets/fonts/plex-arabic-latin-500.woff2','assets/fonts/plex-arabic-latin-700.woff2',
   'assets/icons/icon.svg','assets/icons/icon-192.png','manifest.webmanifest',

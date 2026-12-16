@@ -141,7 +141,7 @@ function lectureView(id){
   };
 }
 /* شرح المحاضرة: ملف notes/<id>.md يُعرض بعارض caNotes. إن لم يوجد يظهر الملخص القصير القديم. */
-const NOTES_V='080'; // يطابق V في sw.js
+const NOTES_V='081'; // يطابق V في sw.js
 const notesCache=new Map();
 function fetchNotes(id){
   if(!notesCache.has(id))notesCache.set(id,fetch('notes/'+encodeURIComponent(id)+'.md?v='+NOTES_V).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).catch(err=>{notesCache.delete(id);throw err}));
